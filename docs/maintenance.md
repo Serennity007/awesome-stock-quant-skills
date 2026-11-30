@@ -4,7 +4,7 @@
 
 ## 每周巡检
 
-[`upstream-watch.yml` 模板](workflows/upstream-watch.yml) 配置为每周一 UTC 02:23（北京时间 10:23），也可手动运行。当前授权缺少 GitHub `workflow` 权限，新工作流尚未部署。模板需要复制到 `.github/workflows/` 并通过具有相应权限的凭据推送到默认分支，定时触发才生效；GitHub 调度可能延迟，长期无活动仓库的定时任务可能被停用。报告放在对应 Actions run 的 summary 和 `upstream-status` artifact，不自动改源码或提交报告。
+[`upstream-watch.yml` 模板](workflows/upstream-watch.yml) 配置为每周一 UTC 02:23（北京时间 10:23），也可手动运行。GitHub `workflow` scope 已于 2026-11-27 授予，但模板仍未复制到 `.github/workflows/`，所以定时触发尚未生效。模板需要复制到 `.github/workflows/` 并通过具有相应权限的凭据推送到默认分支，定时触发才生效；GitHub 调度可能延迟，长期无活动仓库的定时任务可能被停用。报告放在对应 Actions run 的 summary 和 `upstream-status` artifact，不自动改源码或提交报告。
 
 本地从仓库根目录执行（只用 Python 标准库）：
 
