@@ -5,6 +5,7 @@
 | 任务 | 首选 | 继续深入 | 交付证据 |
 |---|---|---|---|
 | 判断公司质量与估值 | buffett-value-investing | munger-quality-investing、li-lu-value-compounding | 财务序列、分项分数、估值假设、人工护城河判断 |
+| 生成每日财务快照并核对取数质量 | buffett-value-investing | 用日报质量闸门区分正常快照与全 partial 降级 | complete/partial 计数、占比阈值、AKShare 版本与 data_issues |
 | 找成长与动量候选 | lynch-garp-investing | oneil-canslim、fisher-growth-15 | 增长期间、PEG 口径、相对强度与基准日期 |
 | 查低估与防御 | graham-defensive-investing | klarman-margin-safety、neff-low-pe-total-return | 估值分位窗口、分红期间、盈利与负债底线 |
 | 找题材和概念关联 | hot-theme-scanner | concept-stock-mapper | 板块列表、成分与抓取日期；题材归属不等于收入暴露 |

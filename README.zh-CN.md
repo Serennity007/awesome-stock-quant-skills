@@ -12,7 +12,7 @@
 
 将价值、成长、动量、宏观周期与资产配置方法实现为 Agent Skills 和 Python 脚本，支持财务筛选、因子打分、多框架共识与含交易成本的回测。面向 A 股研究，并提供美股热门股追踪。
 
-**34 个原创 Skill · 23 套投资方法参考框架 · 36 个 Python 脚本 · 112 项本地测试通过。**
+**34 个原创 Skill · 23 套投资方法参考框架 · 36 个 Python 脚本 · 117 项本地测试通过。**
 
 GitHub 已获 **51 Stars / 8 Forks**（截至 2026-11-24）。原创实现、第三方来源快照与外部资源索引分别维护；16 个第三方来源目录收录 225 份 `SKILL.md`。
 
@@ -103,7 +103,7 @@ python my-skills/options-strategy-payoff/scripts/options_strategy_payoff.py --cs
 
 ## 个人实测与验证
 
-2026-10-24 使用 **AKShare 1.19.3**，完成 **600519 单股真实财务取数与筛选计算**，取得 **2021–2025 五个年报期间**，估值交易日为 **2026-10-23**。112 项行为测试（2026-11-24）覆盖财务缺失、估值日期、共识校验、换手、成本与新增的期货/期权离线计算器。
+2026-10-24 使用 **AKShare 1.19.3**，完成 **600519 单股真实财务取数与筛选计算**，取得 **2021–2025 五个年报期间**，估值交易日为 **2026-10-23**。117 项行为测试（2026-11-30）覆盖财务缺失、估值日期、共识校验、换手、成本、日报质量闸门与新增的期货/期权离线计算器。
 
 原始 JSON、筛选 CSV、验证范围和本地复现命令均已公开。实测说明取数与计算链路已验证；收益与策略有效性需要另行检验。
 
@@ -120,7 +120,7 @@ python my-skills/options-strategy-payoff/scripts/options_strategy_payoff.py --cs
 | 毛收益、成本、净收益可逐期核对 | 价格漂移后计算调仓额，首期建仓和换股买卖分别计成本；输出持仓、进出价格、换手与缓存哈希 | [可重跑的合成场景](examples/backtest/SCENARIO.md) |
 | 研究流程按任务选择 | 按需调用相关 skill，并核对筛选、共识、回测产物是否满足解释条件 | [研究工作流](my-skills/quant-research-workflow/SKILL.md)、[产物契约](my-skills/quant-research-workflow/references/data-contracts.md) |
 
-**2026-11-24 本地验证：112 项本地测试通过**（含新增 3 个期货/期权 Skill 的 52 项）。此前在 2026-10-24 使用 AKShare 1.19.3 跑通单股实时筛选，取得 2021–2025 五个年报期间，估值交易日为 2026-10-23。[原始实跑记录](examples/verification/2026-10-24/buffett-check.json)与 [CSV](examples/verification/2026-10-24/buffett-screen.csv)可直接查看。它证明这条取数与计算链路跑通，不代表所有接口可用或策略盈利。
+**2026-11-30 本地验证：117 项本地测试通过**（含日报质量闸门修复新增 5 项；此前的 112 项含 3 个期货/期权 Skill 的 52 项）。此前在 2026-10-24 使用 AKShare 1.19.3 跑通单股实时筛选，取得 2021–2025 五个年报期间，估值交易日为 2026-10-23。[原始实跑记录](examples/verification/2026-10-24/buffett-check.json)与 [CSV](examples/verification/2026-10-24/buffett-screen.csv)可直接查看。它证明这条取数与计算链路跑通，不代表所有接口可用或策略盈利。
 
 “34 / 16 / 225”是可由脚本复核的目录统计，分别指原创 skill、第三方来源目录和第三方 `SKILL.md` 文件。完整范围见 [验证记录](docs/validation.md)。上游更新检查以 [巡检模板](docs/workflows/upstream-watch.yml)提供，启用条件见 [维护说明](docs/maintenance.md)。
 

@@ -1,6 +1,6 @@
 # 持续更新怎样工作
 
-本次维护基准：2026-11-24（上一轮：2026-10-24）。第三方文件仍是收录时的快照，不能因本次文档更新就标为最新版本。2026-11-24 只合入了 Dependabot 对 `skills/cruisekkk__trading-ledger/demo` 依赖声明与锁文件的 5 个补丁更新，Skill 源码、许可证与 `SOURCE.md` 未变，镜像仍未固定上游提交号；新增的期货/期权 Skill 为原创内容，不涉及第三方转载。
+本次维护基准：2026-11-30（上一轮：2026-11-24）。2026-11-30 修复日报自 2026-11-15 起的静默降级：AKShare 1.20.52 起把三大报表接口的 `stock`/`symbol` 关键字改为 `symbol`/`indicator`，旧调用抛错后被当成空报表，20 只股票全部 `partial`，工作流仍以 0 退出。本轮按可调用签名兼容两套参数，并让日报在质量闸门失败时非零退出。第三方文件仍是收录时的快照，不能因本次文档更新就标为最新版本。
 
 ## 每周巡检
 
@@ -21,6 +21,10 @@ python scripts/check_upstreams.py
 ## 每日报告快照与清理
 
 `reports/` 由 `daily-report` 工作流自动生成并提交，保存 20 只代表股的每日数据质量快照；2026-10-25 起同时写 `.meta.json` 侧车，记录生成时间、AKShare 版本、股票池与成功/失败/不完整条数。这些文件用于对照取数失败、字段缺口与口径变化，不是收益记录。历史快照保持原样、不回溯改写；新增字段先改生成脚本与测试，再让新日期生效。目录用途与 CSV 口径见 [reports/README.md](../reports/README.md)。
+
+日报脚本在写报告、冻结模拟记录之前执行质量闸门：`complete` 为 0，或 `partial` 占比超过 **50%**，一律非零退出；原因（complete/partial 计数、占比、AKShare 版本、`data_issues` 计数）写入 stderr 和 `reports/latest.md`。失败运行不生成 `reports/paper/<日期>/`，工作流的提交步骤也因 `if: success()` 跳过，所以全 partial 的降级快照不会被提交成绿色日常结果。**全 partial 视为数据源失败，不是正常交易日**；`daily_report.py` 的 `MIN_COMPLETE_ROWS` 与 `MAX_PARTIAL_SHARE` 是这两个阈值。
+
+AKShare 1.20.52 起把 `stock_financial_report_sina` 的参数从 `stock=`/`symbol=` 改为 `symbol=`/`indicator=`。`screen.py` 的 `report_frame()` 读取可调用签名后分派，两套参数都可用；升级 AKShare 后应先用单只股票核对 `gross_years` 与 `cashflow_data_years`，再相信日报。
 
 ## 发现更新之后
 
