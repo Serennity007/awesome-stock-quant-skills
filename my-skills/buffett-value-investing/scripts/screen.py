@@ -13,6 +13,7 @@ import os
 os.environ.setdefault("TQDM_DISABLE", "1")
 
 import argparse
+import inspect
 import sys
 import time
 
@@ -64,10 +65,27 @@ def annual_fin_indicator(code: str) -> pd.DataFrame:
     return df
 
 
+def report_frame(code: str, kind: str, fetch=None) -> pd.DataFrame:
+    """Call the Sina statement API across akshare's 1.20.52 keyword change.
+
+    akshare <= 1.20.51 uses ``stock=``/``symbol=``; 1.20.52+ renames the pair to
+    ``symbol=``/``indicator=`` and rejects the old keyword. Dispatch on the callable's
+    signature instead of guessing, so the legacy path keeps working offline.
+    """
+    api = fetch or ak.stock_financial_report_sina
+    try:
+        accepts_indicator = "indicator" in inspect.signature(api).parameters
+    except (TypeError, ValueError):
+        accepts_indicator = False
+    if accepts_indicator:
+        return api(symbol=code, indicator=kind)
+    return api(stock=code, symbol=kind)
+
+
 def annual_report(code: str, symbol: str) -> pd.DataFrame:
     """新浪三大报表（年度行，近 YEARS 年）。失败返回空表。"""
     try:
-        df = _retry_call(lambda: ak.stock_financial_report_sina(stock=code, symbol=symbol))
+        df = _retry_call(lambda: report_frame(code, symbol))
     except Exception:
         return pd.DataFrame()
     if df is None or df.empty or "报告日" not in df.columns:

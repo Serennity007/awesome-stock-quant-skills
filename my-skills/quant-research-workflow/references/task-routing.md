@@ -5,6 +5,7 @@
 | 任务 | 首选 | 继续深入 | 交付证据 |
 |---|---|---|---|
 | 判断公司质量与估值 | buffett-value-investing | munger-quality-investing、li-lu-value-compounding | 财务序列、分项分数、估值假设、人工护城河判断 |
+| 生成每日财务快照并核对取数质量 | buffett-value-investing | 用日报质量闸门区分正常快照与全 partial 降级 | complete/partial 计数、占比阈值、AKShare 版本与 data_issues |
 | 找成长与动量候选 | lynch-garp-investing | oneil-canslim、fisher-growth-15 | 增长期间、PEG 口径、相对强度与基准日期 |
 | 查低估与防御 | graham-defensive-investing | klarman-margin-safety、neff-low-pe-total-return | 估值分位窗口、分红期间、盈利与负债底线 |
 | 找题材和概念关联 | hot-theme-scanner | concept-stock-mapper | 板块列表、成分与抓取日期；题材归属不等于收入暴露 |
@@ -15,7 +16,7 @@
 | 检查期货期权报价与波动率 | futures-options-pricing | 需要风险敏感度时同时核对期限与波动率假设 | 期货价、到期日、利率与波动率来源；Black-76 理论价不是可成交价 |
 | 比较期权组合到期损益 | options-strategy-payoff | 需要盘中路径或保证金时另做定价与规则核对 | 腿定义、权利金、乘数、盈亏平衡与最大盈亏；不含保证金、费用与盘中路径 |
 | 核对可转债转股溢价与债底 | convertible-bond-premium | 需要真实条款或公告时另查募集说明书与交易所文本 | 转债价格、转股价、正股价、票息与剩余年限、贴现率；溢价率与债底不是估值结论，强赎计数不是必然事件 |
- master-ensemble | 回到入选框架定性复核 | 同池同日输入、百分位、覆盖数、输入哈希 |
+| 对比多个框架 | master-ensemble | 回到入选框架定性复核 | 同池同日输入、百分位、覆盖数、输入哈希 |
 | 检验历史表现 | framework-backtest | 样本外与成本敏感性需单独实施 | 明确固定池、120 天滞后近似和未建模的交易约束 |
 | 识别技术形态 | technical-pattern-recognition | livermore-trend-trading | 复权方式、信号日、指标参数；信号不等于成交 |
 

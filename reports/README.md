@@ -6,6 +6,7 @@
 
 - 工作流 `.github/workflows/daily-report.yml` 每天 UTC 01:00（北京时间 09:00）运行 `.github/scripts/daily_report.py`，用 AKShare 拉取 20 只代表股的财务与估值字段。
 - 每次运行写入一个按北京日期命名的 `YYYY-MM-DD.csv`，并覆盖 `latest.md` 作为阅读入口；2026-10-25 起同时写入 `YYYY-MM-DD.csv.meta.json`，记录生成时间、AKShare 版本、股票池、成功/失败/不完整条数与 `historical_point_in_time: false`。
+- 写报告前有质量闸门：`complete=0` 或 `partial` 占比超过 50% 时非零退出，不提交快照，也不生成 `paper/` 冻结记录；详见 [维护说明](../docs/maintenance.md)。
 - `paper/` 下是筛选输入冻结后的模拟观察快照，规则见 [模拟记录说明](../docs/paper-journal.md)。
 
 ## 为什么提交进 Git

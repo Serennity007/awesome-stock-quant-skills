@@ -25,6 +25,7 @@ jobs:
         run: python .github/scripts/daily_report.py
 
       - name: Commit reports
+        if: success()
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: daily buffett screen report"

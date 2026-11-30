@@ -77,7 +77,7 @@ python scripts/validate_repository.py
 python -m unittest discover -s tests -v
 ```
 
-2026-11-25 本地验证为 136 项本地测试通过（含 3 个期货/期权 Skill 的 52 项与可转债测算的 24 项），环境与范围见 [验证记录](validation.md)。
+2026-11-30 本地验证为 141 项本地测试通过（含 3 个期货/期权 Skill 的 52 项、可转债测算的 24 项与日报质量闸门修复新增 5 项），环境与范围见 [验证记录](validation.md)。
 
 ## 继续做模拟记录与复盘
 
