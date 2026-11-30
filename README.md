@@ -165,7 +165,7 @@ python -m unittest discover -s tests -v
 python scripts/check_upstreams.py
 ```
 
-Only the final command needs network access. The [workflow templates](docs/workflows) cover Python 3.11 / 3.13 quality checks and weekly metadata reports. The current GitHub credential lacks `workflow` scope, so these new workflows are not deployed. With appropriate permission, copy them to `.github/workflows/` and push to the default branch to enable them. They publish reports without replacing third-party code. A missing mirror commit is marked `snapshot-unpinned`; fetch failures remain visible and produce a nonzero exit.
+Only the final command needs network access. The [quality and upstream-watch workflows](docs/workflows) are deployed in `.github/workflows/` (enabled 2026-11-30): Python 3.11 / 3.13 quality checks run on push and pull requests, and weekly metadata reports run every Monday. The source templates stay in `docs/workflows/` for reference. They publish reports without replacing third-party code. A missing mirror commit is marked `snapshot-unpinned`; fetch failures remain visible and produce a nonzero exit.
 
 Maintenance baseline: **2026-11-24**. Third-party files remain historical snapshots. See [maintenance details](docs/maintenance.md) and [validation scope](docs/validation.md).
 

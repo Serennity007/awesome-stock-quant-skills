@@ -152,7 +152,7 @@ python -m unittest discover -s tests -v
 python scripts/check_upstreams.py
 ```
 
-最後のコマンドだけ通信が必要です。[ワークフローテンプレート](docs/workflows) は Python 3.11 / 3.13 の検証と週次巡回に対応します。現在の GitHub 認証には `workflow` 権限がなく、新ワークフローは未配置です。適切な権限で `.github/workflows/` にコピーし、既定ブランチへ反映すると有効になります。第三者コードは自動置換しません。旧ミラーのコミットが不明なら `snapshot-unpinned` と記録し、取得失敗時は非ゼロ終了します。
+最後のコマンドだけ通信が必要です。[品質・巡回ワークフロー](docs/workflows) は 2026-11-30 に `.github/workflows/` へ配備済みです（Python 3.11 / 3.13 の検証は push / PR 時、週次巡回は毎週月曜に実行）。テンプレートは `docs/workflows/` に参照用として残しています。第三者コードは自動置換しません。旧ミラーのコミットが不明なら `snapshot-unpinned` と記録し、取得失敗時は非ゼロ終了します。
 
 更新基準日：**2026-11-24**。第三者ファイルは過去のスナップショットです。[保守手順](docs/maintenance.md)と[検証範囲](docs/validation.md)を参照してください。
 

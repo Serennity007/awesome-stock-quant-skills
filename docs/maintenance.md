@@ -4,7 +4,8 @@
 
 ## 每周巡检
 
-[`upstream-watch.yml` 模板](workflows/upstream-watch.yml) 配置为每周一 UTC 02:23（北京时间 10:23），也可手动运行。GitHub `workflow` scope 已于 2026-11-27 授予，但模板仍未复制到 `.github/workflows/`，所以定时触发尚未生效。模板需要复制到 `.github/workflows/` 并通过具有相应权限的凭据推送到默认分支，定时触发才生效；GitHub 调度可能延迟，长期无活动仓库的定时任务可能被停用。报告放在对应 Actions run 的 summary 和 `upstream-status` artifact，不自动改源码或提交报告。
+[`upstream-watch.yml`](workflows/upstream-watch.yml) 已于 2026-11-30 部署到 `.github/workflows/upstream-watch.yml`，每周一 UTC 02:23（北京时间 10:23）自动运行，也可手动运行。GitHub 调度可能延迟，长期无活动仓库的定时任务可能被停用。报告放在对应 Actions run 的 summary 和 `upstream-status` artifact，不自动改源码或提交报告。
+
 
 本地从仓库根目录执行（只用 Python 标准库）：
 
@@ -46,14 +47,6 @@ AKShare 1.20.52 起把 `stock_financial_report_sina` 的参数从 `stock=`/`symb
 - [GitHub List commits API](https://docs.github.com/en/rest/commits/commits#list-commits)：不传 sha 时查询默认分支。
 - [GitHub schedule 触发说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)：默认分支、调度与停用条件。
 
-## 启用模板
+## 工作流部署状态
 
-先确认 GitHub 凭据允许更新 Actions 工作流，再从仓库根目录执行：
-
-```bash
-mkdir -p .github/workflows
-cp docs/workflows/quality.yml .github/workflows/quality.yml
-cp docs/workflows/upstream-watch.yml .github/workflows/upstream-watch.yml
-```
-
-提交这些文件并推送至默认分支后，质量检查可随 push / pull_request 运行，巡检可手动或定时运行。模板未部署期间，本地命令仍可直接使用。原有 daily-report 工作流保持原样。
+`quality.yml` 与 `upstream-watch.yml` 已于 2026-11-30 部署到 `.github/workflows/`：质量检查随 push / pull_request 运行（Python 3.11 / 3.13 矩阵），巡检每周一自动运行或手动触发。模板源文件保留在 `docs/workflows/` 供参考与复核；本地命令（`python scripts/validate_repository.py`、`python -m unittest discover -s tests`、`python scripts/check_upstreams.py`）仍可直接使用。原有 `daily-report` 工作流保持原样。

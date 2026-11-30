@@ -315,7 +315,7 @@ python -m unittest discover -s tests -v
 python scripts/check_upstreams.py
 ```
 
-前三条构成离线验证；最后一条需要联网。质量与巡检工作流以 [待启用模板](docs/workflows) 交付，质量模板覆盖 Python 3.11 / 3.13。当前 GitHub 授权缺少 `workflow` 权限，尚未部署新工作流；获得相应权限后将模板放入 `.github/workflows/` 并推送到默认分支即可启用，详见 [维护说明](docs/maintenance.md)。
+前三条构成离线验证；最后一条需要联网。质量与巡检工作流已于 2026-11-30 部署到 `.github/workflows/`：质量检查随 push / PR 运行（Python 3.11 / 3.13），巡检每周一自动运行；模板仍保留在 [docs/workflows](docs/workflows) 供复核，详见 [维护说明](docs/maintenance.md)。
 
 交易模型证伪记录见 [falsification/](falsification/README.zh-CN.md)：截至 2026-11-28 共 5 个轮次文件、9 条主张（8 条 `REFUTED`、1 条 `AMBIGUOUS`），每轮一条主张、一次可复现检验、一个明确判定；模型级证伪不等于真实市场结论。
 
