@@ -20,6 +20,49 @@ spec.loader.exec_module(analyze)
 
 
 class BuffettDataTests(unittest.TestCase):
+    # Shape returned by akshare >= 1.20.52 for one annual statement: numeric values,
+    # one column per report item, and report dates as YYYYMMDD strings.
+    NEW_STATEMENT = pd.DataFrame({
+        "报告日": ["20221231", "20231231", "20241231"],
+        "营业总收入": [1000.0, 1100.0, 1200.0],
+        "营业收入": [1000.0, 1100.0, 1200.0],
+        "营业成本": [400.0, 440.0, 480.0],
+        "经营活动产生的现金流量净额": [200.0, 210.0, 220.0],
+    })
+
+    def test_report_frame_uses_new_akshare_keywords(self):
+        calls = []
+
+        def fetch(symbol, indicator):
+            calls.append((symbol, indicator))
+            return self.NEW_STATEMENT.copy()
+
+        frame = screen.report_frame("600519", "利润表", fetch=fetch)
+        self.assertEqual(calls, [("600519", "利润表")])
+        self.assertEqual(frame["报告日"].tolist(), ["20221231", "20231231", "20241231"])
+
+    def test_report_frame_keeps_legacy_akshare_keywords(self):
+        calls = []
+
+        def fetch(stock, symbol):
+            calls.append((stock, symbol))
+            return self.NEW_STATEMENT.copy()
+
+        screen.report_frame("600519", "利润表", fetch=fetch)
+        self.assertEqual(calls, [("600519", "利润表")])
+
+    def test_new_akshare_shape_yields_gross_and_cashflow_history(self):
+        def fetch(code, kind):
+            return self.NEW_STATEMENT.copy()
+
+        with patch.object(screen, "report_frame", side_effect=fetch), patch.object(screen.time, "sleep"):
+            gross = screen.gross_margins("600519")
+            cash = screen.cashflow_values("600519")
+        # Hand check: (1000-400)/1000, (1100-440)/1100, (1200-480)/1200 are all 60%.
+        self.assertEqual(len(gross), 3)
+        self.assertAlmostEqual(float(gross.mean()), 60.0, places=6)
+        self.assertEqual(int((cash > 0).sum()), 3)
+
     def valuation(self, frame):
         with patch.object(screen, "_retry_call", return_value=frame):
             return screen.valuation_percentile("600519")
