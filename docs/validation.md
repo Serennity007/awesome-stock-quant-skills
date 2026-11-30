@@ -48,7 +48,7 @@
 - 每次创建独立输出目录，保留以前的产物；缺依赖给出安装提示，子进程失败非零退出且状态为 `failed`。
 - 本轮 40 项测试通过：原有 35 项、4 项上手回归、1 项周末日期回归。此前使用自然日前一天构造 80 个工作日样本，在周末会只生成 79 个日期；现改用前一个工作日，并覆盖周六、周日和周一。
 - 已从仓库外的工作目录运行，验证含空格的输出路径和输入文件未被改写；重复运行保留已有结果。
-- 本地环境：Python 3.11.9 / pandas 3.0.2 / NumPy 2.4.4 / PyYAML 6.0.3。仅验证本地执行，不将未部署的 Actions 模板称为远端 CI 通过。
+- 本地环境：Python 3.11.9 / pandas 3.0.2 / NumPy 2.4.4 / PyYAML 6.0.3。仅验证本地执行；远端结果以对应 Actions run 为准（`quality` / `upstream-watch` 已于 2026-11-30 部署）。
 - 本轮未新增真实行情试跑；下方 2026-10-24 单股记录仍按原日期引用。
 
 复现：[上手说明](quickstart.md)，依赖见 [requirements-demo.txt](../requirements-demo.txt)。
@@ -65,7 +65,7 @@
 | AKShare 1.19.3 实时小样 | 单股筛选成功，2021–2025 年报期，估值交易日 2026-10-23 | 当次真实取数与规则计算链路，非投资收益证明 |
 | 实际上游巡检 | 16 个来源中 15 个查询成功，1 个返回 HTTP 404；AKShare PyPI 版本 1.19.3 | 当次远程元数据查询，不代表镜像已更新或行情接口可用 |
 
-本地离线验证环境为 Python 3.11.9 / pandas 3.0.2。35 项测试也在禁止导入 AKShare 和 requests 的环境下通过，缓存回测可离线执行。AKShare 1.19.3 通过隔离目录安装做实时小样，未替换本机原有 1.18.96。[质量工作流模板](workflows/quality.yml)覆盖 Python 3.11 / 3.13；因当前凭据缺少 `workflow` 权限，新工作流未部署，不能把模板配置等同于远端通过。
+本地离线验证环境为 Python 3.11.9 / pandas 3.0.2。35 项测试也在禁止导入 AKShare 和 requests 的环境下通过，缓存回测可离线执行。AKShare 1.19.3 通过隔离目录安装做实时小样，未替换本机原有 1.18.96。[质量工作流](workflows/quality.yml)覆盖 Python 3.11 / 3.13，已于 2026-11-30 部署到 `.github/workflows/quality.yml`；远端通过以 Actions run 为准，不能把模板配置等同于远端通过。
 
 原始上游巡检记录：[Markdown](../reports/upstreams/latest.md)、[JSON](../reports/upstreams/latest.json)。当次不可访问的来源为 `AlexLiu0130/ibkr-options-assistant`；404 本身无法确定其删除、迁移或权限变化原因。16 份旧来源均未记录精确提交号，因此标为 `snapshot-unpinned`。本次没有据此替换第三方代码。
 
