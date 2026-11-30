@@ -178,6 +178,50 @@ class PaperJournalTests(unittest.TestCase):
             self.assertEqual(module.main(), 1)
         self.assertFalse((self.root / "reports/paper").exists())
 
+    def daily_snapshot(self, rows, akshare_version="1.20.65"):
+        module = self.daily_module()
+        today = journal.datetime.now(journal.MARKET_TZ).date().isoformat()
+        reports = self.root / "reports"
+        reports.mkdir(exist_ok=True)
+        csv_path = reports / f"{today}.csv"
+        csv_path.write_text(
+            "code,total,score_status,decision,valuation_date,data_issues\n" + "".join(rows), encoding="utf-8")
+        (reports / f"{today}.csv.meta.json").write_text(
+            '{"akshare_version": "%s"}\n' % akshare_version, encoding="utf-8")
+        return module, reports
+
+    def test_daily_all_partial_snapshot_fails_closed(self):
+        rows = ["600519,56,partial,needs_data,,gross_history_incomplete_or_not_applicable;cashflow_history_incomplete\n"
+                "000858,56,partial,needs_data,,gross_history_incomplete_or_not_applicable;cashflow_history_incomplete\n"]
+        module, reports = self.daily_snapshot(rows)
+        with patch.object(module.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+            self.assertEqual(module.main(), 1)
+        self.assertFalse((reports / "paper").exists())
+        failure = (reports / "latest.md").read_text(encoding="utf-8")
+        self.assertIn("complete=0/2", failure)
+        self.assertIn("1.20.65", failure)
+        self.assertIn("cashflow_history_incomplete x2", failure)
+
+    def test_daily_partial_share_above_threshold_fails_closed(self):
+        rows = ["600519,90,complete,review_moat,2026-07-31,\n"
+                "000858,80,complete,review_moat,2026-07-31,\n"
+                "600036,56,partial,needs_data,2026-07-31,cashflow_history_incomplete\n"]  # 33% partial: passes
+        module, reports = self.daily_snapshot(rows)
+        with patch.object(module.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+            self.assertEqual(module.main(), 0)
+        self.assertTrue((reports / "paper").exists())
+
+        rows += ["601318,56,partial,needs_data,2026-07-31,gross_history_incomplete_or_not_applicable\n"]
+        module, reports = self.daily_snapshot(rows)  # 50% partial: at the limit, passes
+        with patch.object(module.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+            self.assertEqual(module.main(), 0)
+
+        rows += ["300750,56,partial,needs_data,2026-07-31,valuation_incomplete\n"]  # 60% partial: rejected
+        module, reports = self.daily_snapshot(rows)
+        with patch.object(module.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+            self.assertEqual(module.main(), 1)
+        self.assertIn("partial_share=60%", (reports / "latest.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
