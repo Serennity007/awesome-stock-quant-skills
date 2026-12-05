@@ -11,9 +11,9 @@ It covers two kinds of claims:
 
 > Scope: this is a research record, not a trading signal, and not investment advice. Every conclusion holds only for the stated inputs, parameters and conventions.
 
-## What is here (as of 2026-11-28)
+## What is here (as of 2026-12-05)
 
-Nine claims across five round files (rounds 1, 3, 4, 5, 6): **8 REFUTED, 1 AMBIGUOUS**, none OPEN or BLOCKED. The full definition, computation and boundary of each claim live in its round file; `claims.md` is only the index.
+Eleven claims across seven round files (rounds 1 and 3–8): **9 REFUTED, 2 AMBIGUOUS**, none OPEN or BLOCKED. The full definition, computation and boundary of each claim live in its round file; `claims.md` is only the index.
 
 ### Round index
 
@@ -25,6 +25,8 @@ Nine claims across five round files (rounds 1, 3, 4, 5, 6): **8 REFUTED, 1 AMBIG
 | 4 | [2026-11-27-round4.md](rounds/2026-11-27-round4.md) | F-008 RSI<30 and the 5-day positive-return probability | `AMBIGUOUS` |
 | 5 | [2026-11-27-round5.md](rounds/2026-11-27-round5.md) | F-009 Arithmetic annualization ≠ compound annualization | `REFUTED` |
 | 6 | [2026-11-27-round6.md](rounds/2026-11-27-round6.md) | F-002 Volatility risk premium (variance-swap proxy) | `REFUTED` |
+| 7 | [2026-12-01.md](rounds/2026-12-01.md) | F-010 Post-earnings-announcement drift (PEAD) | `REFUTED` |
+| 8 | [2026-12-04.md](rounds/2026-12-04.md) | F-011 Pre-Spring-Festival calendar effect | `AMBIGUOUS` |
 
 When several rounds run on the same day, files are named `YYYY-MM-DD-roundN.md`; N follows execution order, not claim IDs. Round 2 was the first attempt at F-002; it was marked `BLOCKED` for missing IV/RV data and produced no file; round 6 completed it after the data was connected.
 
@@ -41,6 +43,8 @@ When several rounds run on the same day, files are named `YYYY-MM-DD-roundN.md`;
 | F-007 | Near-zero parity residual = no arbitrage | `REFUTED` | Documentation-level: it only says call/put quotes at the same expiry and strike are consistent; borrow, funding, fees and spreads are not modelled |
 | F-008 | A 5-day positive return is significantly more likely than 50% after RSI<30 | `AMBIGUOUS` | 30 A-shares (2018–2026): 55.62% vs 49.80% base (+5.82 pp, block-bootstrap p=0.002); vs 50% p=0.0065, but 0.0585 after 9-way Holm, and the 95% lower bound is 0.4971 after 15 bp costs |
 | F-009 | Arithmetic mean × 252 = realisable compound annual return | `REFUTED` | Counterexample +11%/−10%: arithmetic +126.0%, compound −11.84%; 30/30 A-shares overstated, median +4.08 pp |
+| F-010 | A positive post-earnings-announcement drift exists (PEAD) | `REFUTED` | 299 stocks / 8,251 events over 31 quarters: high-surprise group 20-day excess +1.29% (95% CI [−0.014%, +2.57%]), below the pre-registered lower bound |
+| F-011 | A-share returns are consistently positive in the 5 trading days before Spring Festival | `AMBIGUOUS` | 17 Spring Festivals (2010–2026), CSI 300: mean +1.3473% (median +1.76%, 12/17 positive); permutation p=0.0347 but bootstrap 95% CI [−0.0288%, +2.6986%] includes 0 |
 
 ## How each round is done
 

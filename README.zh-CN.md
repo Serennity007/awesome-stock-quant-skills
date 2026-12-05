@@ -14,7 +14,7 @@
 
 **35 个原创 Skill · 23 套投资方法参考框架 · 37 个 Python 脚本 · 141 项本地测试通过。**
 
-GitHub 已获 **51 Stars / 8 Forks**（截至 2026-11-24）。原创实现、第三方来源快照与外部资源索引分别维护；16 个第三方来源目录收录 225 份 `SKILL.md`。
+GitHub 已获 **51 Stars / 9 Forks**（截至 2026-12-05）。原创实现、第三方来源快照与外部资源索引分别维护；16 个第三方来源目录收录 225 份 `SKILL.md`。
 
 <!-- inventory: originals=35 mirrors=16 vendored=225 -->
 
@@ -317,7 +317,7 @@ python scripts/check_upstreams.py
 
 前三条构成离线验证；最后一条需要联网。质量与巡检工作流已于 2026-11-30 部署到 `.github/workflows/`：质量检查随 push / PR 运行（Python 3.11 / 3.13），巡检每周一自动运行；模板仍保留在 [docs/workflows](docs/workflows) 供复核，详见 [维护说明](docs/maintenance.md)。
 
-交易模型证伪记录见 [falsification/](falsification/README.zh-CN.md)：截至 2026-11-28 共 5 个轮次文件、9 条主张（8 条 `REFUTED`、1 条 `AMBIGUOUS`），每轮一条主张、一次可复现检验、一个明确判定；模型级证伪不等于真实市场结论。
+交易模型证伪记录见 [falsification/](falsification/README.zh-CN.md)：截至 2026-12-05 共 7 个轮次文件、11 条主张（9 条 `REFUTED`、2 条 `AMBIGUOUS`），每轮一条主张、一次可复现检验、一个明确判定；模型级证伪不等于真实市场结论。
 
 本次升级日期：**2026-11-24**。第三方代码仍为历史快照；旧来源未记录提交号时，巡检如实标记，不能宣称已经同步最新版。[本次验证](docs/validation.md)与[历史运行记录](docs/historical-demos.md)分别查看。
 
