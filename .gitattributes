@@ -14,3 +14,6 @@ my-skills/options-strategy-payoff/references/example-output.json text eol=lf
 my-skills/convertible-bond-premium/references/example-bonds.csv text eol=lf
 my-skills/convertible-bond-premium/references/example-stock.csv text eol=lf
 my-skills/convertible-bond-premium/references/example-output.json text eol=lf
+my-skills/disclosure-pit-rebuild/references/example-disclosures.csv text eol=lf
+my-skills/disclosure-pit-rebuild/references/example-fundamentals.csv text eol=lf
+my-skills/disclosure-pit-rebuild/references/example-output.json text eol=lf

@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-05T05:05:51.563553+00:00",
+  "parameters": {
+    "as_of": "2024-05-01",
+    "lag_days": 120,
+    "fields": [
+      "revenue",
+      "net_profit"
+    ],
+    "allow_scheduled_fallback": false,
+    "disclosure_file": "references/example-disclosures.csv",
+    "fundamental_file": "references/example-fundamentals.csv"
+  },
+  "source_sha256": {
+    "disclosures": "23d091fdbf158e7e5668dd35dc08de1dc5ab3dfe03698389ee5d8bac24173eaf",
+    "fundamentals": "6b136ab3159b74c3d8a380b2a75e73ae787c58218ac9c80b68697bad94c4f364"
+  },
+  "rows": [
+    {
+      "code": "600001",
+      "name": "合成制造",
+      "report_period": "2023-12-31",
+      "scheduled_date": "2024-04-15",
+      "actual_disclosure_date": "2024-04-20",
+      "fixed_lag_date": "2024-04-29",
+      "lag_gap_days": -9,
+      "visible": true,
+      "visibility_basis": "actual",
+      "status": "visible",
+      "pit_classification": "conservative",
+      "fields": {
+        "revenue": 120000000.0,
+        "net_profit": 15000000.0
+      }
+    },
+    {
+      "code": "600001",
+      "name": "合成制造",
+      "report_period": "2024-03-31",
+      "scheduled_date": "2024-04-25",
+      "actual_disclosure_date": "2024-04-28",
+      "fixed_lag_date": "2024-07-29",
+      "lag_gap_days": -92,
+      "visible": true,
+      "visibility_basis": "actual",
+      "status": "visible",
+      "pit_classification": "conservative",
+      "fields": {
+        "revenue": 30000000.0,
+        "net_profit": 4000000.0
+      }
+    },
+    {
+      "code": "600002",
+      "name": "合成科技",
+      "report_period": "2023-12-31",
+      "scheduled_date": "2024-04-20",
+      "actual_disclosure_date": "2024-05-10",
+      "fixed_lag_date": "2024-04-29",
+      "lag_gap_days": 11,
+      "visible": false,
+      "visibility_basis": null,
+      "status": "pending-disclosure",
+      "pit_classification": "look-ahead",
+      "fields": {
+        "revenue": null,
+        "net_profit": null
+      }
+    },
+    {
+      "code": "600002",
+      "name": "合成科技",
+      "report_period": "2024-03-31",
+      "scheduled_date": "2024-04-28",
+      "actual_disclosure_date": "2024-04-25",
+      "fixed_lag_date": "2024-07-29",
+      "lag_gap_days": -95,
+      "visible": true,
+      "visibility_basis": "actual",
+      "status": "visible",
+      "pit_classification": "conservative",
+      "fields": {
+        "revenue": 20000000.0,
+        "net_profit": 2500000.0
+      }
+    },
+    {
+      "code": "600003",
+      "name": "合成能源",
+      "report_period": "2023-12-31",
+      "scheduled_date": "2024-04-25",
+      "actual_disclosure_date": null,
+      "fixed_lag_date": "2024-04-29",
+      "lag_gap_days": null,
+      "visible": false,
+      "visibility_basis": null,
+      "status": "no-actual-date",
+      "pit_classification": "unresolved",
+      "fields": {
+        "revenue": null,
+        "net_profit": null
+      }
+    },
+    {
+      "code": "600003",
+      "name": "合成能源",
+      "report_period": "2024-03-31",
+      "scheduled_date": "2024-04-30",
+      "actual_disclosure_date": null,
+      "fixed_lag_date": "2024-07-29",
+      "lag_gap_days": null,
+      "visible": false,
+      "visibility_basis": null,
+      "status": "no-actual-date",
+      "pit_classification": "unresolved",
+      "fields": {
+        "revenue": null,
+        "net_profit": null
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "code": "600001",
+      "name": "合成制造",
+      "periods": [
+        {
+          "report_period": "2023-12-31",
+          "visible": true,
+          "visibility_basis": "actual",
+          "actual_disclosure_date": "2024-04-20",
+          "fields": {
+            "revenue": 120000000.0,
+            "net_profit": 15000000.0
+          }
+        },
+        {
+          "report_period": "2024-03-31",
+          "visible": true,
+          "visibility_basis": "actual",
+          "actual_disclosure_date": "2024-04-28",
+          "fields": {
+            "revenue": 30000000.0,
+            "net_profit": 4000000.0
+          }
+        }
+      ]
+    },
+    {
+      "code": "600002",
+      "name": "合成科技",
+      "periods": [
+        {
+          "report_period": "2023-12-31",
+          "visible": false,
+          "visibility_basis": null,
+          "actual_disclosure_date": "2024-05-10",
+          "fields": {
+            "revenue": null,
+            "net_profit": null
+          }
+        },
+        {
+          "report_period": "2024-03-31",
+          "visible": true,
+          "visibility_basis": "actual",
+          "actual_disclosure_date": "2024-04-25",
+          "fields": {
+            "revenue": 20000000.0,
+            "net_profit": 2500000.0
+          }
+        }
+      ]
+    },
+    {
+      "code": "600003",
+      "name": "合成能源",
+      "periods": [
+        {
+          "report_period": "2023-12-31",
+          "visible": false,
+          "visibility_basis": null,
+          "actual_disclosure_date": null,
+          "fields": {
+            "revenue": null,
+            "net_profit": null
+          }
+        },
+        {
+          "report_period": "2024-03-31",
+          "visible": false,
+          "visibility_basis": null,
+          "actual_disclosure_date": null,
+          "fields": {
+            "revenue": null,
+            "net_profit": null
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_rows": 6,
+    "visible_rows": 3,
+    "pending_rows": 1,
+    "unresolved_rows": 2,
+    "look_ahead_violations": 1,
+    "conservative_rows": 3,
+    "median_lag_gap_days": -50.5,
+    "min_lag_gap_days": -95,
+    "max_lag_gap_days": 11,
+    "median_abs_lag_gap_days": 51.5,
+    "fields_exposed": [
+      "net_profit",
+      "revenue"
+    ]
+  },
+  "scope": "Offline point-in-time reconstruction on user-supplied disclosure-date and financial-report rows: visibility at an as-of date, comparison with a fixed reporting lag and a per-row field matrix; no fetching, no forecasting and no trade advice.",
+  "limitations": [
+    "Disclosure dates and financial values are user inputs, not exchange announcements or audited statements",
+    "Only the two supplied CSVs are used; no exchange holiday calendar, restatement history or delisting record is modeled",
+    "A report is treated as visible from its actual disclosure date (or from the scheduled date only with --allow-scheduled-fallback); intraday timing, announcement channel and correction notices are not modeled",
+    "The fixed-lag date is report_period + lag_days calendar days, matching this repository's backtest approximation; a positive gap means the approximation would show the report before its actual disclosure",
+    "Historical snapshots are not rewritten; the output is a research record, not an investment-performance claim",
+    "Not a forecast, signal, valuation or endorsement; the fields are whatever the user chose to expose"
+  ]
+}
