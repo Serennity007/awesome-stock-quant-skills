@@ -17,3 +17,6 @@ my-skills/convertible-bond-premium/references/example-output.json text eol=lf
 my-skills/disclosure-pit-rebuild/references/example-disclosures.csv text eol=lf
 my-skills/disclosure-pit-rebuild/references/example-fundamentals.csv text eol=lf
 my-skills/disclosure-pit-rebuild/references/example-output.json text eol=lf
+my-skills/lockup-release-calendar/references/example-unlocks.csv text eol=lf
+my-skills/lockup-release-calendar/references/example-prices.csv text eol=lf
+my-skills/lockup-release-calendar/references/example-output.json text eol=lf
