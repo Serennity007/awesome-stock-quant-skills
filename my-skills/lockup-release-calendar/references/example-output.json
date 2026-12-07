@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-07T01:06:10.909664+00:00",
+  "parameters": {
+    "as_of": "2026-01-31",
+    "horizon_days": 90,
+    "pre_days": 5,
+    "post_days": 20,
+    "benchmark": "BENCHMARK",
+    "events_file": "references/example-unlocks.csv",
+    "prices_file": "references/example-prices.csv"
+  },
+  "source_sha256": {
+    "events": "041b6838b90c7154bf7a7f5ec333a7623905b40b192ddfb128c4d03464a8678c",
+    "prices": "60fab9f7b47ca1b67aed0ddc4fa752e2d9a08ab5fe54af28be3f1ec748a14d8d"
+  },
+  "calendar": [
+    {
+      "code": "600002",
+      "name": "合成科技",
+      "release_date": "2026-02-10",
+      "days_until": 10,
+      "unlock_shares": 30000000.0,
+      "float_shares": 120000000.0,
+      "price_date": "2026-01-30",
+      "close_price": 5.0,
+      "unlock_value": 150000000.0,
+      "float_market_cap": 600000000.0,
+      "unlock_ratio_pct": 25.0,
+      "rank": 1
+    },
+    {
+      "code": "600004",
+      "name": "合成医药",
+      "release_date": "2026-03-20",
+      "days_until": 48,
+      "unlock_shares": 8000000.0,
+      "float_shares": 80000000.0,
+      "price_date": "2026-01-30",
+      "close_price": 12.5,
+      "unlock_value": 100000000.0,
+      "float_market_cap": 1000000000.0,
+      "unlock_ratio_pct": 10.0,
+      "rank": 2
+    }
+  ],
+  "calendar_summary": {
+    "events_total": 5,
+    "future_events": 2,
+    "horizon_end": "2026-05-01",
+    "max_unlock_ratio_pct": 25.0,
+    "top_code": "600002"
+  },
+  "event_study": {
+    "events": [
+      {
+        "code": "600001",
+        "name": "合成机械",
+        "release_date": "2025-12-15",
+        "event_date": "2025-12-15",
+        "entry_date": "2025-12-08",
+        "exit_date": "2026-01-12",
+        "entry_close": 100.0,
+        "exit_close": 120.0,
+        "stock_return_pct": 20.0,
+        "benchmark_return_pct": 10.0,
+        "excess_return_pct": 10.0
+      },
+      {
+        "code": "600003",
+        "name": "合成能源",
+        "release_date": "2025-11-05",
+        "event_date": "2025-11-05",
+        "entry_date": "2025-10-29",
+        "exit_date": "2025-12-03",
+        "entry_close": 50.0,
+        "exit_close": 45.0,
+        "stock_return_pct": -10.0,
+        "benchmark_return_pct": -2.0,
+        "excess_return_pct": -8.0
+      },
+      {
+        "code": "600005",
+        "name": "合成消费",
+        "release_date": "2025-10-15",
+        "event_date": "2025-10-15",
+        "entry_date": "2025-10-08",
+        "exit_date": "2025-11-12",
+        "entry_close": 20.0,
+        "exit_close": 22.0,
+        "stock_return_pct": 10.0,
+        "benchmark_return_pct": 1.0,
+        "excess_return_pct": 9.0
+      }
+    ],
+    "skipped": [],
+    "summary": {
+      "historical_events": 3,
+      "evaluated_events": 3,
+      "skipped_events": 0,
+      "wins": 2,
+      "win_rate_pct": 66.666667,
+      "median_excess_return_pct": 9.0,
+      "mean_excess_return_pct": 3.666667,
+      "sample_start": "2025-10-08",
+      "sample_end": "2026-01-12",
+      "window": {
+        "pre_days": 5,
+        "post_days": 20
+      },
+      "benchmark": "BENCHMARK"
+    }
+  },
+  "scope": "Offline lockup-release calendar and event-window audit on user-supplied unlock events and daily closes: future unlock value versus float market value, and T-pre/T+post excess returns around historical releases; no fetching, no forecasting and no trade advice.",
+  "limitations": [
+    "Unlock dates, share counts, float shares and prices are user inputs, not exchange announcements or audited filings",
+    "The calendar is a price-snapshot screen, not a selling-pressure forecast: unlock value is not the amount that will be sold",
+    "Float shares and prices come from the input file; no free-float adjustment, corporate-action adjustment or share-count revision is modeled",
+    "Event windows use trading rows present in the supplied price file, not an exchange calendar; missing or suspended sessions are not filled",
+    "Returns are close-to-close price returns without dividends, transaction costs, market impact or intraday timing",
+    "Only the supplied codes appear, so delisted, suspended or non-covered names are absent; medians and win rates are subject to survivorship bias",
+    "Not a forecast, signal, valuation or endorsement; the sample period and benchmark must be read with every summary"
+  ]
+}
