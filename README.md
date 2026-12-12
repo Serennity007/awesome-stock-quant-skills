@@ -14,7 +14,7 @@ Investment research implemented as Agent Skills and Python scripts: financial sc
 
 **37 original Skills · 23 investment-method reference frameworks · 39 Python scripts · 173 passing local tests.**
 
-**51 Stars / 9 Forks** on GitHub as of 2026-12-05. Original implementations, third-party source snapshots and external links are maintained separately; 16 source directories contain 225 vendored `SKILL.md` files.
+**51 Stars / 10 Forks** on GitHub as of 2026-12-13. Original implementations, third-party source snapshots and external links are maintained separately; 16 source directories contain 225 vendored `SKILL.md` files.
 
 <!-- inventory: originals=37 mirrors=16 vendored=225 -->
 
@@ -154,7 +154,7 @@ Example: “Use quant-research-workflow to screen these companies for financial 
 - [Third-party sources](README.zh-CN.md#第三方收录), each with its own license and SOURCE.md.
 - [External resource index](docs/resource-index.md): legacy star counts are explicitly dated, not live rankings.
 - [Historical demo records](docs/historical-demos.md): prior maintainer observations, not revalidated market data or investment performance.
-- [Trading-model falsification journal](falsification/README.md): eleven claims across seven round files (rounds 1 and 3–8) as of 2026-12-05, nine refuted and two ambiguous; one claim per round, a reproducible test, and an explicit verdict; model-level refutations, not signals or forecasts.
+- [Trading-model falsification journal](falsification/README.md): thirteen claims across nine round files (rounds 1 and 3–10) as of 2026-12-13, eleven refuted and two ambiguous; one claim per round, a reproducible test, and an explicit verdict; model-level refutations, not signals or forecasts.
 
 ## Verify and keep current
 
