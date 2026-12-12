@@ -11,9 +11,9 @@ It covers two kinds of claims:
 
 > Scope: this is a research record, not a trading signal, and not investment advice. Every conclusion holds only for the stated inputs, parameters and conventions.
 
-## What is here (as of 2026-12-05)
+## What is here (as of 2026-12-13)
 
-Eleven claims across seven round files (rounds 1 and 3–8): **9 REFUTED, 2 AMBIGUOUS**, none OPEN or BLOCKED. The full definition, computation and boundary of each claim live in its round file; `claims.md` is only the index.
+Thirteen claims across nine round files (rounds 1 and 3–10): **11 REFUTED, 2 AMBIGUOUS**, none OPEN or BLOCKED. The full definition, computation and boundary of each claim live in its round file; `claims.md` is only the index.
 
 ### Round index
 
@@ -27,6 +27,8 @@ Eleven claims across seven round files (rounds 1 and 3–8): **9 REFUTED, 2 AMBI
 | 6 | [2026-11-27-round6.md](rounds/2026-11-27-round6.md) | F-002 Volatility risk premium (variance-swap proxy) | `REFUTED` |
 | 7 | [2026-12-01.md](rounds/2026-12-01.md) | F-010 Post-earnings-announcement drift (PEAD) | `REFUTED` |
 | 8 | [2026-12-04.md](rounds/2026-12-04.md) | F-011 Pre-Spring-Festival calendar effect | `AMBIGUOUS` |
+| 9 | [2026-12-08.md](rounds/2026-12-08.md) | F-012 Geometric Sharpe ≠ standard Sharpe | `REFUTED` |
+| 10 | [2026-12-11.md](rounds/2026-12-11.md) | F-013 Monthly DCA > lump sum | `REFUTED` |
 
 When several rounds run on the same day, files are named `YYYY-MM-DD-roundN.md`; N follows execution order, not claim IDs. Round 2 was the first attempt at F-002; it was marked `BLOCKED` for missing IV/RV data and produced no file; round 6 completed it after the data was connected.
 
@@ -45,6 +47,8 @@ When several rounds run on the same day, files are named `YYYY-MM-DD-roundN.md`;
 | F-009 | Arithmetic mean × 252 = realisable compound annual return | `REFUTED` | Counterexample +11%/−10%: arithmetic +126.0%, compound −11.84%; 30/30 A-shares overstated, median +4.08 pp |
 | F-010 | A positive post-earnings-announcement drift exists (PEAD) | `REFUTED` | 299 stocks / 8,251 events over 31 quarters: high-surprise group 20-day excess +1.29% (95% CI [−0.014%, +2.57%]), below the pre-registered lower bound |
 | F-011 | A-share returns are consistently positive in the 5 trading days before Spring Festival | `AMBIGUOUS` | 17 Spring Festivals (2010–2026), CSI 300: mean +1.3473% (median +1.76%, 12/17 positive); permutation p=0.0347 but bootstrap 95% CI [−0.0288%, +2.6986%] includes 0 |
+| F-012 | Geometric annual return ÷ volatility (geometric Sharpe) equals the standard Sharpe and can be compared directly | `REFUTED` | 30 A-shares (2018–2026): mean absolute gap 0.1385 (median 0.1369, max 0.2380); the gap correlates 0.905 with σ(1−S²)/2; Spearman 0.9875 but 16/435 pairs flip order, max rank move 4; the repository's `annual_metrics` sharpe matches the geometric formula exactly (gap 0) |
+| F-013 | Monthly dollar-cost averaging (DCA) beats a lump sum over long horizons | `REFUTED` | CSI 300 2010–2026 monthly: 36-month windows, DCA wins 47.6%, mean wealth difference −0.0433 (95% CI [−0.1265, +0.0329]); 60-month: 31.2%, −0.0870; SSE same direction. DCA only wins in the recent down market — timing insurance, not extra return |
 
 ## How each round is done
 
