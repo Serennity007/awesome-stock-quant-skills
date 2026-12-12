@@ -12,7 +12,7 @@
 
 Investment research implemented as Agent Skills and Python scripts: financial screening, factor ranking, multi-framework consensus and backtesting with transaction costs. Covers A-share research and US hot-stock tracking.
 
-**37 original Skills · 23 investment-method reference frameworks · 39 Python scripts · 168 passing local tests.**
+**37 original Skills · 23 investment-method reference frameworks · 39 Python scripts · 173 passing local tests.**
 
 **51 Stars / 9 Forks** on GitHub as of 2026-12-05. Original implementations, third-party source snapshots and external links are maintained separately; 16 source directories contain 225 vendored `SKILL.md` files.
 
