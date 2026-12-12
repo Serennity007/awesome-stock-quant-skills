@@ -13,7 +13,7 @@
 python scripts/check_upstreams.py
 ```
 
-可选 `GITHUB_TOKEN` 仅发往 `api.github.com`；无 token 也可查询公开仓库，受匿名额度限制。脚本读取每个 `skills/*/SOURCE.md`，核对默认分支最新提交、许可证 SPDX 元数据、归档状态，同时查询 PyPI 的 AKShare 版本。任一抓取失败，仍写出报告并非零退出，不把失败显示成正常。
+可选 `GITHUB_TOKEN` 仅发往 `api.github.com`；无 token 也可查询公开仓库，受匿名额度限制。脚本读取每个 `skills/*/SOURCE.md`，核对默认分支最新提交、许可证 SPDX 元数据、归档状态，同时查询 PyPI 的 AKShare 版本。任一抓取失败，仍写出报告并非零退出，不把失败显示成正常。若某个来源已确认删除或转私有（HTTP 404），在对应 `SOURCE.md` 写 `- 上游状态: gone (HTTP 404 since YYYY-MM-DD)`：巡检把它记为 `upstream-gone`，在报告「已知失效源」单列、不计入取数错误，退出码保持 0；其他 404、网络错误与未标记的失败仍非零退出。来源恢复后巡检标 `upstream-recovered`，应复核并移除标记。
 
 首次核对建立远程观察基准。后续本地运行默认比较同目录上次 JSON；Actions 使用缓存保存前次巡检，对失败来源保留最近一次成功观察的 head，缓存不可用时从新基准开始。迁移报告时可用 `--previous path/to/latest.json --out-dir path/to/output`。
 
