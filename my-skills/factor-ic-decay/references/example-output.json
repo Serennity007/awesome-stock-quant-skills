@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-14T01:05:28.104340+00:00",
+  "parameters": {
+    "factors_file": "references/example-factors.csv",
+    "prices_file": "references/example-prices.csv",
+    "periods_per_year": 12,
+    "nw_lag": 3,
+    "quantiles": 5,
+    "min_names": 10
+  },
+  "source_sha256": {
+    "factors": "0f6ba3e3fbc515966fce51ac1ea9d4252a9b0dbe548104c4267f71c8e13234ab",
+    "prices": "aa94fc8b7d524f0d087012515df05407678f02f00397fa23718f14a83da545f9"
+  },
+  "periods": [
+    {
+      "date": "2025-01-31",
+      "forward_end": "2025-02-28",
+      "observations": 10,
+      "rank_ic": 0.951515152,
+      "layer_returns_pct": [
+        0.5,
+        2.5,
+        4.5,
+        6.5,
+        8.5
+      ],
+      "top_layer_codes": [
+        "600009",
+        "600010"
+      ]
+    },
+    {
+      "date": "2025-02-28",
+      "forward_end": "2025-03-31",
+      "observations": 10,
+      "rank_ic": 0.854545455,
+      "layer_returns_pct": [
+        1.5,
+        1.5,
+        5.5,
+        5.5,
+        8.5
+      ],
+      "top_layer_codes": [
+        "600009",
+        "600010"
+      ]
+    },
+    {
+      "date": "2025-03-31",
+      "forward_end": "2025-04-30",
+      "observations": 10,
+      "rank_ic": 0.745454545,
+      "layer_returns_pct": [
+        0.5,
+        2.5,
+        7.0,
+        5.0,
+        7.5
+      ],
+      "top_layer_codes": [
+        "600009",
+        "600010"
+      ]
+    },
+    {
+      "date": "2025-04-30",
+      "forward_end": "2025-05-30",
+      "observations": 10,
+      "rank_ic": 0.503030303,
+      "layer_returns_pct": [
+        3.0,
+        2.5,
+        3.5,
+        8.5,
+        5.0
+      ],
+      "top_layer_codes": [
+        "600009",
+        "600008"
+      ]
+    },
+    {
+      "date": "2025-05-30",
+      "forward_end": "2025-06-30",
+      "observations": 10,
+      "rank_ic": 0.527272727,
+      "layer_returns_pct": [
+        3.5,
+        1.5,
+        6.0,
+        5.5,
+        6.0
+      ],
+      "top_layer_codes": [
+        "600009",
+        "600008"
+      ]
+    }
+  ],
+  "ic_summary": {
+    "observations": 5,
+    "mean": 0.716363636,
+    "std": 0.197802436,
+    "icir": 3.621611805,
+    "newey_west_lag": 3,
+    "newey_west_lag_requested": 3,
+    "newey_west_t": 8.086639076,
+    "newey_west_se": 0.088586078,
+    "positive_ratio": 1.0
+  },
+  "layer_summary": [
+    {
+      "layer": 0,
+      "mean_period_return_pct": 1.8,
+      "annualized_return_pct": 23.872053
+    },
+    {
+      "layer": 1,
+      "mean_period_return_pct": 2.1,
+      "annualized_return_pct": 28.3243
+    },
+    {
+      "layer": 2,
+      "mean_period_return_pct": 5.3,
+      "annualized_return_pct": 85.840538
+    },
+    {
+      "layer": 3,
+      "mean_period_return_pct": 6.2,
+      "annualized_return_pct": 105.823141
+    },
+    {
+      "layer": 4,
+      "mean_period_return_pct": 7.1,
+      "annualized_return_pct": 127.758005
+    }
+  ],
+  "layer_monotonicity": 1.0,
+  "top_minus_bottom_annualized_pct": 103.885952,
+  "turnover": {
+    "top_layer_average": 0.125,
+    "transitions": 4
+  },
+  "half_life": {
+    "ic_autocorrelation": 0.451408187,
+    "periods": 0.871463104
+  },
+  "skipped_periods": [],
+  "dropped_observations": 0,
+  "sample": {
+    "start": "2025-01-31",
+    "end": "2025-06-30"
+  },
+  "scope": "Offline factor panel diagnostics on user-supplied factor values and closes: cross-sectional rank IC, five factor-ranked layers, turnover and IC decay; no fetching, no forecasting and no trade advice.",
+  "limitations": [
+    "Factor values, dates and closes are user inputs, not an audited factor library or an exchange calendar",
+    "Rank IC is a cross-sectional Spearman correlation per rebalance pair; it is not a causal effect or a tradable alpha estimate",
+    "Layers are equal-weight, long-only and rebalanced at the supplied dates; shorting, costs, capacity and market impact are not modeled",
+    "Annualisation compounds the mean period return at --periods-per-year; it is a descriptive conversion, not a forecast",
+    "Turnover is measured on the top layer only and assumes names can be traded at the close on each rebalance date",
+    "The IC half-life is an AR(1) statistic on the supplied IC series; short or non-stationary samples can make it unstable or undefined",
+    "Only the supplied codes appear, so delisted, suspended or non-covered names are absent; results carry survivorship bias",
+    "Not a forecast, signal, valuation or endorsement; the sample period, factor definition and layer construction must be read with every number"
+  ]
+}
