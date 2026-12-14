@@ -20,3 +20,7 @@ my-skills/disclosure-pit-rebuild/references/example-output.json text eol=lf
 my-skills/lockup-release-calendar/references/example-unlocks.csv text eol=lf
 my-skills/lockup-release-calendar/references/example-prices.csv text eol=lf
 my-skills/lockup-release-calendar/references/example-output.json text eol=lf
+my-skills/factor-ic-decay/references/example-factors.csv text eol=lf
+my-skills/factor-ic-decay/references/example-prices.csv text eol=lf
+my-skills/factor-ic-decay/references/example-monthly-ic.csv text eol=lf
+my-skills/factor-ic-decay/references/example-output.json text eol=lf
