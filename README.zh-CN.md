@@ -317,7 +317,7 @@ python scripts/check_upstreams.py
 
 前三条构成离线验证；最后一条需要联网。质量与巡检工作流已于 2026-11-30 部署到 `.github/workflows/`：质量检查随 push / PR 运行（Python 3.11 / 3.13），巡检每周一自动运行；模板仍保留在 [docs/workflows](docs/workflows) 供复核，详见 [维护说明](docs/maintenance.md)。
 
-交易模型证伪记录见 [falsification/](falsification/README.zh-CN.md)：截至 2026-12-19 共 11 个轮次文件、15 条主张（12 条 `REFUTED`、3 条 `AMBIGUOUS`），每轮一条主张、一次可复现检验、一个明确判定；模型级证伪不等于真实市场结论。
+交易模型证伪记录见 [falsification/](falsification/README.zh-CN.md)：截至 2026-12-19 共 11 个轮次文件、15 条已判定主张（12 条 `REFUTED`、3 条 `AMBIGUOUS`），另有 F-016–F-018 三条待检验候选登记为 `OPEN`；每轮一条主张、一次可复现检验、一个明确判定；模型级证伪不等于真实市场结论。
 
 本次升级日期：**2026-11-24**。第三方代码仍为历史快照；旧来源未记录提交号时，巡检如实标记，不能宣称已经同步最新版。[本次验证](docs/validation.md)与[历史运行记录](docs/historical-demos.md)分别查看。
 

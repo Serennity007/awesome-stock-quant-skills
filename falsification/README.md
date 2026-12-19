@@ -13,7 +13,7 @@ It covers two kinds of claims:
 
 ## What is here (as of 2026-12-19)
 
-Fifteen claims across eleven round files (rounds 1 and 3–12): **12 REFUTED, 3 AMBIGUOUS**, none OPEN or BLOCKED. The full definition, computation and boundary of each claim live in its round file; `claims.md` is only the index.
+Fifteen decided claims across eleven round files (rounds 1 and 3–12): **12 REFUTED, 3 AMBIGUOUS**; three further candidates, F-016–F-018, are registered as OPEN and none is BLOCKED. The full definition, computation and boundary of each decided claim live in its round file; `claims.md` is the single registry and index.
 
 ### Round index
 
@@ -53,6 +53,9 @@ When several rounds run on the same day, files are named `YYYY-MM-DD-roundN.md`;
 | F-013 | Monthly dollar-cost averaging (DCA) beats a lump sum over long horizons | `REFUTED` | CSI 300 2010–2026 monthly: 36-month windows, DCA wins 47.6%, mean wealth difference −0.0433 (95% CI [−0.1265, +0.0329]); 60-month: 31.2%, −0.0870; SSE same direction. DCA only wins in the recent down market — timing insurance, not extra return |
 | F-014 | Monthly DCA is significantly less risky than a lump sum: smaller maximum drawdown, lower loss probability, more concentrated terminal wealth | `AMBIGUOUS` | CSI 300 2010–2026: 36-month median MDD −24.23% (DCA) vs −29.59% (lump), paired difference +0.0233, 95% CI [−0.0068, +0.0607] (right direction, not significant); terminal-wealth std 0.192 vs 0.293, loss probability 35.1% vs 36.3% (DCA more concentrated); the 60-month and SSE H=60 tails reverse (SSE H=60 loss probability 26.4% vs 18.1%). "More concentrated" holds; "significantly smaller drawdown" misses the threshold |
 | F-015 | With enough holdings, an equal-weight portfolio's annualized volatility can fall close to 0 (diversification eliminates risk) | `REFUTED` | 30 A-shares 2018–2026: mean stock vol σ̄=32.70%, mean pairwise correlation ρ̄=0.292; equal-weight volatility V(N): N=1 32.9% → N=5 21.6% → N=10 20.0% → N=30 **18.66%** (0.571σ̄), far from zero; theoretical floor σ̄√ρ̄=17.67%, equicorrelation model 18.37% close to the measured 18.66%. Diversification reduces volatility but does not eliminate systematic risk |
+| F-016 | Minimum-variance or risk-parity weights from historical sample covariance reliably cut equal-weight volatility much further and approach zero risk | `OPEN` | To test: 30 A-shares, rolling 252-day covariance, long-only weights summing to 1, versus equal weight and risk parity; report out-of-sample volatility difference, bootstrap 95% CI and distance to σ̄√ρ̄; thresholds pre-registered |
+| F-017 | Daily-rebalanced 2× leverage delivers about twice the unlevered long-run annual return, with negligible volatility drag | `OPEN` | To test: `r_t^L = 2·r_t − r_f/252`, compare compounded `CAGR_L` with `2×CAGR_unlev` on synthetic GBM paths across μ and σ plus A-share broad-index history; decompose volatility drag and financing cost with pre-registered thresholds |
+| F-018 | Portfolio Sharpe equals the weighted average of component Sharpes, so adding a higher-Sharpe asset always raises portfolio Sharpe | `OPEN` | To test: two-asset closed-form Sharpe versus `w·S1 + (1−w)·S2`, scan correlation ρ∈{−0.5,0,0.5,1} and volatility ratios, give counterexamples and conditions where it holds, cross-check with synthetic return series |
 
 ## How each round is done
 
