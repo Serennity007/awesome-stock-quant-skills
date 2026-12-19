@@ -11,9 +11,9 @@ It covers two kinds of claims:
 
 > Scope: this is a research record, not a trading signal, and not investment advice. Every conclusion holds only for the stated inputs, parameters and conventions.
 
-## What is here (as of 2026-12-13)
+## What is here (as of 2026-12-19)
 
-Thirteen claims across nine round files (rounds 1 and 3–10): **11 REFUTED, 2 AMBIGUOUS**, none OPEN or BLOCKED. The full definition, computation and boundary of each claim live in its round file; `claims.md` is only the index.
+Fifteen claims across eleven round files (rounds 1 and 3–12): **12 REFUTED, 3 AMBIGUOUS**, none OPEN or BLOCKED. The full definition, computation and boundary of each claim live in its round file; `claims.md` is only the index.
 
 ### Round index
 
@@ -29,6 +29,8 @@ Thirteen claims across nine round files (rounds 1 and 3–10): **11 REFUTED, 2 A
 | 8 | [2026-12-04.md](rounds/2026-12-04.md) | F-011 Pre-Spring-Festival calendar effect | `AMBIGUOUS` |
 | 9 | [2026-12-08.md](rounds/2026-12-08.md) | F-012 Geometric Sharpe ≠ standard Sharpe | `REFUTED` |
 | 10 | [2026-12-11.md](rounds/2026-12-11.md) | F-013 Monthly DCA > lump sum | `REFUTED` |
+| 11 | [2026-12-15.md](rounds/2026-12-15.md) | F-014 DCA is less risky than a lump sum: drawdown, loss probability, terminal-wealth concentration | `AMBIGUOUS` |
+| 12 | [2026-12-18.md](rounds/2026-12-18.md) | F-015 Enough holdings can push equal-weight portfolio volatility close to zero | `REFUTED` |
 
 When several rounds run on the same day, files are named `YYYY-MM-DD-roundN.md`; N follows execution order, not claim IDs. Round 2 was the first attempt at F-002; it was marked `BLOCKED` for missing IV/RV data and produced no file; round 6 completed it after the data was connected.
 
@@ -49,6 +51,8 @@ When several rounds run on the same day, files are named `YYYY-MM-DD-roundN.md`;
 | F-011 | A-share returns are consistently positive in the 5 trading days before Spring Festival | `AMBIGUOUS` | 17 Spring Festivals (2010–2026), CSI 300: mean +1.3473% (median +1.76%, 12/17 positive); permutation p=0.0347 but bootstrap 95% CI [−0.0288%, +2.6986%] includes 0 |
 | F-012 | Geometric annual return ÷ volatility (geometric Sharpe) equals the standard Sharpe and can be compared directly | `REFUTED` | 30 A-shares (2018–2026): mean absolute gap 0.1385 (median 0.1369, max 0.2380); the gap correlates 0.905 with σ(1−S²)/2; Spearman 0.9875 but 16/435 pairs flip order, max rank move 4; the repository's `annual_metrics` sharpe matches the geometric formula exactly (gap 0) |
 | F-013 | Monthly dollar-cost averaging (DCA) beats a lump sum over long horizons | `REFUTED` | CSI 300 2010–2026 monthly: 36-month windows, DCA wins 47.6%, mean wealth difference −0.0433 (95% CI [−0.1265, +0.0329]); 60-month: 31.2%, −0.0870; SSE same direction. DCA only wins in the recent down market — timing insurance, not extra return |
+| F-014 | Monthly DCA is significantly less risky than a lump sum: smaller maximum drawdown, lower loss probability, more concentrated terminal wealth | `AMBIGUOUS` | CSI 300 2010–2026: 36-month median MDD −24.23% (DCA) vs −29.59% (lump), paired difference +0.0233, 95% CI [−0.0068, +0.0607] (right direction, not significant); terminal-wealth std 0.192 vs 0.293, loss probability 35.1% vs 36.3% (DCA more concentrated); the 60-month and SSE H=60 tails reverse (SSE H=60 loss probability 26.4% vs 18.1%). "More concentrated" holds; "significantly smaller drawdown" misses the threshold |
+| F-015 | With enough holdings, an equal-weight portfolio's annualized volatility can fall close to 0 (diversification eliminates risk) | `REFUTED` | 30 A-shares 2018–2026: mean stock vol σ̄=32.70%, mean pairwise correlation ρ̄=0.292; equal-weight volatility V(N): N=1 32.9% → N=5 21.6% → N=10 20.0% → N=30 **18.66%** (0.571σ̄), far from zero; theoretical floor σ̄√ρ̄=17.67%, equicorrelation model 18.37% close to the measured 18.66%. Diversification reduces volatility but does not eliminate systematic risk |
 
 ## How each round is done
 

@@ -12,9 +12,9 @@
 
 Investment research implemented as Agent Skills and Python scripts: financial screening, factor ranking, multi-framework consensus and backtesting with transaction costs. Covers A-share research and US hot-stock tracking.
 
-**38 original Skills · 23 investment-method reference frameworks · 40 Python scripts · 187 passing local tests.**
+**38 original Skills · 23 investment-method reference frameworks · 40 Python scripts · 192 passing local tests.**
 
-**51 Stars / 10 Forks** on GitHub as of 2026-12-13. Original implementations, third-party source snapshots and external links are maintained separately; 16 source directories contain 225 vendored `SKILL.md` files.
+**52 Stars / 10 Forks** on GitHub as of 2026-12-19. Original implementations, third-party source snapshots and external links are maintained separately; 16 source directories contain 225 vendored `SKILL.md` files.
 
 <!-- inventory: originals=38 mirrors=16 vendored=225 -->
 
@@ -80,7 +80,7 @@ The tools check annual reporting periods, valuation dates, TTM fields, missing f
 
 ## Hands-on validation
 
-On 2026-10-24, **AKShare 1.19.3** retrieved real financial data and completed screening for **600519**, spanning **FY2021–2025**, with a **2026-10-23** valuation observation. **187 behavioral tests** (2026-12-14) cover missing financials, valuation dates, consensus validation, turnover, costs, the offline futures/options calculators, the convertible-bond calculators, the daily-snapshot quality gate, the lockup-release calendar and the factor IC decay diagnostics. Original JSON, CSV, scope and reproduction commands are public. This validates retrieval and calculation; investment performance requires separate evidence.
+On 2026-10-24, **AKShare 1.19.3** retrieved real financial data and completed screening for **600519**, spanning **FY2021–2025**, with a **2026-10-23** valuation observation. **192 behavioral tests** (2026-12-19) cover missing financials, valuation dates, consensus validation, turnover, costs, the offline futures/options calculators, the convertible-bond calculators, the daily-snapshot quality gate and planned-date/gap-notice handling, the lockup-release calendar, the factor IC decay diagnostics and the Remotion demo dependency guard. Original JSON, CSV, scope and reproduction commands are public. This validates retrieval and calculation; investment performance requires separate evidence.
 
 ## What makes it useful
 
@@ -101,7 +101,7 @@ The current pass strengthens Buffett screening, single-stock valuation, framewor
 
 Backtests rank using information at rebalance time, then evaluate selected holdings. Missing exit prices and benchmark data stop the run. Trading dates stay aligned, first-month losses count toward drawdown, and drift-aware turnover produces separate gross returns, costs, net returns and holding-level audit records.
 
-**187 behavior tests pass (2026-12-14). A single-stock live screen also passed with AKShare 1.19.3 on 2026-10-24**, using 2021–2025 annual periods and a 2026-10-23 valuation observation. See the [record](examples/verification/2026-10-24/buffett-check.json) and [CSV](examples/verification/2026-10-24/buffett-screen.csv). This verifies that path, not strategy profitability or every integration.
+**192 behavior tests pass (2026-12-19). A single-stock live screen also passed with AKShare 1.19.3 on 2026-10-24**, using 2021–2025 annual periods and a 2026-10-23 valuation observation. See the [record](examples/verification/2026-10-24/buffett-check.json) and [CSV](examples/verification/2026-10-24/buffett-screen.csv). This verifies that path, not strategy profitability or every integration.
 
 ## Quick start: no market API required
 
@@ -154,7 +154,7 @@ Example: “Use quant-research-workflow to screen these companies for financial 
 - [Third-party sources](README.zh-CN.md#第三方收录), each with its own license and SOURCE.md.
 - [External resource index](docs/resource-index.md): legacy star counts are explicitly dated, not live rankings.
 - [Historical demo records](docs/historical-demos.md): prior maintainer observations, not revalidated market data or investment performance.
-- [Trading-model falsification journal](falsification/README.md): thirteen claims across nine round files (rounds 1 and 3–10) as of 2026-12-13, eleven refuted and two ambiguous; one claim per round, a reproducible test, and an explicit verdict; model-level refutations, not signals or forecasts.
+- [Trading-model falsification journal](falsification/README.md): fifteen claims across eleven round files (rounds 1 and 3–12) as of 2026-12-19, twelve refuted and three ambiguous; one claim per round, a reproducible test, and an explicit verdict; model-level refutations, not signals or forecasts.
 
 ## Verify and keep current
 
