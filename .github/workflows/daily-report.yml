@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 1 * * *"  # 每天 UTC 01:00（北京时间 09:00）
   workflow_dispatch:
+    inputs:
+      report_date:
+        description: "Optional YYYY-MM-DD for a manual backfill; empty = today in Beijing"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -23,6 +28,11 @@ jobs:
 
       - name: Run Buffett screen (20 representative A-shares)
         run: python .github/scripts/daily_report.py
+        env:
+          # Scheduled runs are labelled by the planned cron occurrence (see
+          # resolve_report_date), not by the delayed completion time.
+          REPORT_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.report_date || '' }}
+          DAILY_REPORT_SCHEDULE: ${{ github.event_name == 'schedule' && github.event.schedule || '' }}
 
       - name: Commit reports
         if: success()

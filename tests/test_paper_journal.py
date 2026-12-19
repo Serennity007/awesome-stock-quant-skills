@@ -178,6 +178,64 @@ class PaperJournalTests(unittest.TestCase):
             self.assertEqual(module.main(), 1)
         self.assertFalse((self.root / "reports/paper").exists())
 
+    def test_scheduled_report_date_uses_planned_cron_date_not_completion_date(self):
+        module = self.daily_module()
+        utc = module.datetime.timezone.utc
+        delayed = module.datetime.datetime(2026, 12, 15, 19, 58, 51, tzinfo=utc)
+        self.assertEqual(module.resolve_report_date(delayed, scheduled_cron="0 1 * * *"), "2026-12-15")
+        delayed = module.datetime.datetime(2026, 12, 11, 16, 1, 48, tzinfo=utc)
+        self.assertEqual(module.resolve_report_date(delayed, scheduled_cron="0 1 * * *"), "2026-12-11")
+        normal = module.datetime.datetime(2026, 12, 19, 5, 54, tzinfo=utc)
+        self.assertEqual(module.resolve_report_date(normal, scheduled_cron="0 1 * * *"), "2026-12-19")
+        early = module.datetime.datetime(2026, 12, 12, 0, 30, tzinfo=utc)
+        self.assertEqual(module.resolve_report_date(early, scheduled_cron="0 1 * * *"), "2026-12-11")
+
+    def test_report_date_manual_default_and_explicit_backfill(self):
+        module = self.daily_module()
+        utc = module.datetime.timezone.utc
+        instant = module.datetime.datetime(2026, 12, 15, 19, 58, 51, tzinfo=utc)
+        # Manual dispatch without report_date keeps the old Beijing "today" label.
+        self.assertEqual(module.resolve_report_date(instant), "2026-12-16")
+        self.assertEqual(module.resolve_report_date(instant, explicit="2026-12-11",
+                                                     scheduled_cron="0 1 * * *"), "2026-12-11")
+        self.assertEqual(module.resolve_report_date(instant, explicit=" 2026-12-15 "), "2026-12-15")
+        for bad in ("2026-02-30", "2026-12-1", "20261215", "2026-12-15.csv", "2026-13-01"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                module.resolve_report_date(instant, explicit=bad)
+        with self.assertRaisesRegex(ValueError, "unsupported daily-report schedule"):
+            module.resolve_report_date(instant, scheduled_cron="0 2 * * *")
+
+    def test_gap_notice_lists_missing_recent_snapshot_dates(self):
+        module = self.daily_module()
+        reports = self.root / "reports"
+        reports.mkdir()
+        for day in ("2026-12-14", "2026-12-16", "2026-12-17", "2026-12-18"):
+            (reports / f"{day}.csv").write_text("code\n", encoding="utf-8")
+        self.assertEqual(module.missing_recent_snapshots(reports, "2026-12-19", days=5), ["2026-12-15"])
+        report = module.add_gap_notice("# 每日财务筛选报告 · 2026-12-19\n\nbody\n", reports,
+                                       "2026-12-19", days=5)
+        self.assertIn("**快照缺口提示**：此前 5 天缺少 2026-12-15 的日报快照", report)
+        self.assertTrue(report.startswith("# 每日财务筛选报告 · 2026-12-19\n\n> **快照缺口提示**"))
+        (reports / "2026-12-15.csv").write_text("code\n", encoding="utf-8")
+        self.assertEqual(module.missing_recent_snapshots(reports, "2026-12-19", days=5), [])
+        self.assertEqual(module.add_gap_notice("# title\nbody", reports, "2026-12-19", days=5), "# title\nbody")
+
+    def test_daily_main_honors_explicit_report_date_and_warns_on_gaps(self):
+        module = self.daily_module()
+        reports = self.root / "reports"
+        reports.mkdir()
+        backfill = reports / "2026-12-11.csv"
+        backfill.write_bytes(self.screen.read_bytes())
+        with patch.dict(module.os.environ, {"REPORT_DATE": "2026-12-11", "DAILY_REPORT_SCHEDULE": ""}), \
+                patch.object(module.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")) as run:
+            self.assertEqual(module.main(), 0)
+        run.assert_called_once()
+        self.assertTrue((reports / "paper" / "2026-12-11" / "INITIAL_REVIEW.md").is_file())
+        latest = (reports / "latest.md").read_text(encoding="utf-8")
+        self.assertTrue(latest.startswith("# 每日财务筛选报告 / Daily screen · 2026-12-11"))
+        self.assertIn("**快照缺口提示**", latest)
+        self.assertIn("2026-12-10", latest)
+
     def daily_snapshot(self, rows, akshare_version="1.20.65"):
         module = self.daily_module()
         today = journal.datetime.now(journal.MARKET_TZ).date().isoformat()
