@@ -1,6 +1,6 @@
 # 持续更新怎样工作
 
-本次维护基准：2026-11-30（上一轮：2026-11-24）。2026-11-30 修复日报自 2026-11-15 起的静默降级：AKShare 1.20.52 起把三大报表接口的 `stock`/`symbol` 关键字改为 `symbol`/`indicator`，旧调用抛错后被当成空报表，20 只股票全部 `partial`，工作流仍以 0 退出。本轮按可调用签名兼容两套参数，并让日报在质量闸门失败时非零退出。第三方文件仍是收录时的快照，不能因本次文档更新就标为最新版本。
+本次维护基准：2026-12-19（上一轮：2026-12-14）。2026-11-30 修复日报自 2026-11-15 起的静默降级：AKShare 1.20.52 起把三大报表接口的 `stock`/`symbol` 关键字改为 `symbol`/`indicator`，旧调用抛错后被当成空报表，20 只股票全部 `partial`，工作流仍以 0 退出。当时按可调用签名兼容两套参数，并让日报在质量闸门失败时非零退出。第三方文件仍是收录时的快照，不能因本次文档更新就标为最新版本。
 
 ## 每周巡检
 
@@ -24,6 +24,12 @@ python scripts/check_upstreams.py
 `reports/` 由 `daily-report` 工作流自动生成并提交，保存 20 只代表股的每日数据质量快照；2026-10-25 起同时写 `.meta.json` 侧车，记录生成时间、AKShare 版本、股票池与成功/失败/不完整条数。这些文件用于对照取数失败、字段缺口与口径变化，不是收益记录。历史快照保持原样、不回溯改写；新增字段先改生成脚本与测试，再让新日期生效。目录用途与 CSV 口径见 [reports/README.md](../reports/README.md)。
 
 日报脚本在写报告、冻结模拟记录之前执行质量闸门：`complete` 为 0，或 `partial` 占比超过 **50%**，一律非零退出；原因（complete/partial 计数、占比、AKShare 版本、`data_issues` 计数）写入 stderr 和 `reports/latest.md`。失败运行不生成 `reports/paper/<日期>/`，工作流的提交步骤也因 `if: success()` 跳过，所以全 partial 的降级快照不会被提交成绿色日常结果。**全 partial 视为数据源失败，不是正常交易日**；`daily_report.py` 的 `MIN_COMPLETE_ROWS` 与 `MAX_PARTIAL_SHARE` 是这两个阈值。
+
+### 2026-12-19：按计划日期落盘、缺日告警与恢复
+
+- **计划日期**：`daily-report` 的 cron 为 `0 1 * * *`（UTC，即北京时间 09:00）。`daily_report.py` 的 `resolve_report_date()` 在定时触发时取不晚于当前时刻的最近一次 01:00Z 计划点，再转成北京日期；运行完成得多晚都不改标签。例如计划 2026-12-15 01:00Z 的运行即使到 19:58Z 才结束，也写 `reports/2026-12-15.csv`。`workflow_dispatch` 无参数时仍取北京当天；可选输入 `report_date`（`YYYY-MM-DD`）写入 `REPORT_DATE` 供人工补跑，非法日期或非预期 cron 直接非零退出。
+- **缺口可见**：每次成功写报告时，`add_gap_notice()` 检查此前 14 天（按报告日期）的 `reports/YYYY-MM-DD.csv`；有缺口就在 `reports/latest.md` 标题下加粗列出缺失日期。它只提示，不伪造数据，也不把缺口当休市。
+- **恢复误命名快照**：Issue #23 的两个缺口来自延迟运行被写成次日文件名。`reports/2026-12-11.csv` 及其侧车从首次误命名提交 `72052c7`（生成于 2026-12-11T16:07:06Z，原文件 `2026-12-12.csv`）原样恢复；`reports/2026-12-15.csv` 及其侧车从 `e14b2c7`（生成于 2026-12-15T20:02:45Z，原文件 `2026-12-16.csv`）原样恢复。两份 CSV 的字节与当时冻结在 `reports/paper/2026-12-12`、`reports/paper/2026-12-16` 的 `screen.csv` 一致（SHA-256 前缀分别 `1266d67a452ccad2`、`6ce6680ded95f8bd`）；原 `12-12`、`12-16` 文件与模拟冻结记录未改写。`2026-10-01` 属更早的历史缺口，不在近 14 天告警窗内，未补造。
 
 AKShare 1.20.52 起把 `stock_financial_report_sina` 的参数从 `stock=`/`symbol=` 改为 `symbol=`/`indicator=`。`screen.py` 的 `report_frame()` 读取可调用签名后分派，两套参数都可用；升级 AKShare 后应先用单只股票核对 `gross_years` 与 `cashflow_data_years`，再相信日报。
 
