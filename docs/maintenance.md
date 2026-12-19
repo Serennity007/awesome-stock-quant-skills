@@ -33,6 +33,15 @@ python scripts/check_upstreams.py
 
 AKShare 1.20.52 起把 `stock_financial_report_sina` 的参数从 `stock=`/`symbol=` 改为 `symbol=`/`indicator=`。`screen.py` 的 `report_frame()` 读取可调用签名后分派，两套参数都可用；升级 AKShare 后应先用单只股票核对 `gross_years` 与 `cashflow_data_years`，再相信日报。
 
+## 演示依赖与安全更新（2026-12-19，Issue #24）
+
+第三方镜像 `skills/cruisekkk__trading-ledger/demo` 是 Remotion 的 README 动图脚手架。`@remotion/cli`、`@remotion/studio`、`@remotion/studio-server` 在 4.0.549 与 4.550 的清单里都精确声明 `semver: 7.5.3`，落在受影响范围 `>=7.0.0 <7.8.6`；Dependabot 尝试的修复路径会降级 `@remotion/cli`，因此 2026-12-16 的运行 `49890610079` 失败且未产生 PR。
+
+- 处理：`package.json` 把 `@remotion/cli` 从 `^4.0.549` 升到 `^4.0.550`，并增加只作用于 `@remotion/cli`、`@remotion/studio`、`@remotion/studio-server` 子树的 `overrides.semver = 7.8.6`；不全局覆盖，避免波及其它工具链的旧主版本约束。用 `npm install --package-lock-only --ignore-scripts --no-audit --no-fund` 重生成 `package-lock.json`。
+- 验证（Node 24.18.0 / npm 11.16.0，Windows）：`npm ci --no-audit --no-fund` 安装 241 个包，退出 0；`npm ls semver --all` 显示全部解析为 `7.8.6`（含去重项），Remotion 各包统一 `4.0.550`；`npm audit --omit=dev` 报 `found 0 vulnerabilities`，退出 0；`npm run render:web` 退出 0，产出 `out/demo-web.gif` 1,622,199 字节；`npm run render:terminal` 退出 0，产出 `out/demo-terminal.gif` 261,134 字节。`node_modules/` 与 `out/` 均被 demo 的 `.gitignore` 排除，不入库。
+- 回归保护：`tests/test_demo_dependencies.py` 读取清单与锁文件，断言三处 scoped override 不低于 7.8.6、CLI 不低于 4.0.550、锁内每个 `semver` 实例均不在受影响区间且根实例为 7.8.6、Remotion 包同一版本。该检查只做静态断言，不需要在 CI 安装 npm 依赖。
+- 边界：本机实际渲染通过不等于所有场景或所有平台通过；`npm ci` 在本机提示 `esbuild@0.28.1` 的 postinstall 脚本未经 npm 11 allowScripts 批准，但两套渲染均正常完成。线上 `quality` 只运行 Python 离线测试，不负责 npm 构建；GitHub 安全告警是否关闭以合并后的重新评估为准。
+
 ## 发现更新之后
 
 1. 对比上游 diff，阅读实际许可证和变更说明；确认转载范围。
