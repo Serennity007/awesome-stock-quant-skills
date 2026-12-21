@@ -118,7 +118,51 @@ YTM 是“按当前价格买入、持有到期、票息与赎回价按期足额�
 - 若只提供 4 天数据，则 `observed_days = 4 < 5`，结果为 `insufficient-history`
 - 若没有正股序列，则结果为 `no-stock-series`，`count` 与 `observed_days` 为 `null`
 
-计数只回答“给定窗口与给定收盘序列下，达到阈值的天数是多少”。它不补数据、不判断公告、不判断发行人是否已进入赎回程序，也不处理下修、回售、条款差异与计数起点。
+计数只回答“给定窗口与给定收盘序列下，达到阈值的天数是多少”。它不补数据、不判断公告、不判断发行人是否已进入赎回程序；条款差异、下修后的阈值切换与重新起算见下两节。
+
+## 条款差异对比
+
+给定条款表后，对每只债逐条评估：
+
+- 逐行适用转股价：`date < reset_date` 或没有下修记录时用输入 `conv_price`；`date >= reset_date` 用 `new_conv_price`。
+- 逐行阈值：`price_threshold = trigger_ratio × 适用转股价`；比较 `close >= price_threshold`，含等号。
+- `window`：取完整序列最后 `trigger_window` 行。
+- `since-reset`：只取 `date >= reset_date` 的最后 `trigger_window` 行；没有下修记录时退回 `window`。
+- `observed_days` 为实际纳入的行数；不足 `trigger_window` → `insufficient-history`；否则 `count >= trigger_days` → `triggered`，否则 `below`。`no-stock-series` 与基础计数相同。
+
+手算示例（`CB004`，旧转股价 10.0、下修日 2024-07-01、新转股价 8.0，35 行正股序列）：
+
+- `window-30-15`：1.3 倍；2024-06-10 至 2024-06-28 的 15 行按旧阈值 `1.3 × 10.0 = 13.0` 全部达标；2024-07-01 之后的 15 行按新阈值 `1.3 × 8.0 = 10.4` 全部达标；`count = 30`，`observed_days = 30` → `triggered`。
+- `tight-20-10`：1.2 倍、20 行、10 天；最后 20 行从 2024-06-24 起，5 行旧阈值 `12.0` 与 15 行新阈值 `9.6` 全部达标；`count = 20` → `triggered`。
+- `reset-aware-30-15`：1.3 倍、30 行、15 天，`since-reset`；下修后只有 15 行，`observed_days = 15 < 30` → `insufficient-history`（`count = 15` 只作参考，不判触发）。
+- `CB001`、`CB002`、`CB003` 没有正股序列 → 三条条款均为 `no-stock-series`。
+
+对比表说明：同一段正股序列，`window` 条款的 30/15 与 20/10 都已达标，而 `since-reset` 的 30/15 因下修后观察期尚未攒满 30 行而不能判触发。差异来自“是否在下修后重新起算”，不是对真实公告或法律条款的判断。
+
+## 下修后的重算路径
+
+对每条下修记录，只改变转股价，保持 `price` 与 `stock_price` 不变：
+
+```
+shares_before = face / old_conv_price
+value_before  = shares_before × stock_price
+premium_before = price / value_before − 1
+
+shares_after  = face / new_conv_price
+value_after   = shares_after × stock_price
+premium_after = price / value_after − 1
+
+reset_discount_pct = (old_conv_price − new_conv_price) / old_conv_price × 100
+change = premium_after − premium_before
+```
+
+手算 `CB004`：`face = 100`、`price = 104`、`stock_price = 12`、`old_conv_price = 10`、`new_conv_price = 8`。
+
+- 下修前：`shares = 100/10 = 10`，`value = 10 × 12 = 120`，`premium = 104/120 − 1 = −0.1333333333`。
+- 下修后：`shares = 100/8 = 12.5`，`value = 12.5 × 12 = 150`，`premium = 104/150 − 1 = −0.3066666667`。
+- 变化：`−0.3066666667 − (−0.1333333333) = −0.1733333333`；下修降幅 `(10 − 8) / 10 × 100 = 20%`。
+
+下修后溢价率更低，是因为同样面值可转更多股份；这只是在同一价格与正股价格下的算术结果，不表示下修后正股或转债价格会怎样变化。`rows[].trigger` 仍按旧口径（输入 `conv_price`）给出 `count = 16`、`triggered`；下修后的条款结论以 `clause_comparison` 为准。
 
 ## 浮点、容差与展示
 

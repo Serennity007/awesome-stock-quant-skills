@@ -1,6 +1,6 @@
 # 本地转债表、正股序列与输出契约
 
-`scripts/convertible_bond_premium.py` 只用 Python 标准库，读取研究者本地整理的转债表、可选的正股收盘序列与可选的评级贴现率表。它不联网、不拉行情、不核对募集说明书，也不生成买卖指令或收益证明。本页固定三个输入 CSV 的列、类型、必填性、计算口径、错误行为与输出字段；公式细节与手算例见[测算方法](method.md)。
+`scripts/convertible_bond_premium.py` 只用 Python 标准库，读取研究者本地整理的转债表、可选的正股收盘序列、可选的评级贴现率表、可选的条款表与可选的下修表。它不联网、不拉行情、不核对募集说明书，也不生成买卖指令或收益证明。本页固定输入 CSV 的列、类型、必填性、计算口径、错误行为与输出字段；公式细节与手算例见[测算方法](method.md)。
 
 ## 输入一：转债表（`--csv`，必填）
 
@@ -54,6 +54,38 @@
 - 提供该文件时至少需要一行数据；重复评级、空评级或非正 rate 报错。
 - 转债表没有 `rating` 列、`rating` 为空或未命中时，一律使用默认贴现率。评级只是用户自报标签，脚本不校验评级机构与评级时点。
 
+## 输入四：强赎条款表（`--clauses-csv`，可选）
+
+列 `clause,trigger_ratio,trigger_window,trigger_days,start_rule`，列名大小写不敏感：
+
+| 列 | 类型 | 必填 | 口径 |
+|---|---|---|---|
+| `clause` | 文本 | 是 | 非空且文件内唯一；只作为条款名回显 |
+| `trigger_ratio` | 有限正数 | 是 | 强赎阈值倍数，如 `1.3` |
+| `trigger_window` | 正整数 | 是 | 观察窗口的交易行数 |
+| `trigger_days` | 正整数 | 是 | 达标天数，必须 `<= trigger_window` |
+| `start_rule` | 枚举 | 是 | `window` 或 `since-reset` |
+
+- `window`：取该债完整序列最后 `trigger_window` 行，逐行用当日适用的 `conv_price` 计算阈值并计数。
+- `since-reset`：若该债有下修记录，只取 `date >= reset_date` 的行（最后 `trigger_window` 行）；不足 `trigger_window` 行即 `insufficient-history`。没有下修记录时退回 `window`。
+- 逐行阈值：`date >= reset_date` 用 `new_conv_price × trigger_ratio`，之前的行用原 `conv_price × trigger_ratio`。
+- 提供该文件时至少需要一行；重复 clause、非法枚举、非正整数、`trigger_days > trigger_window` 都报错。
+
+## 输入五：下修表（`--reset-csv`，可选）
+
+列 `code,reset_date,new_conv_price`：
+
+| 列 | 类型 | 必填 | 口径 |
+|---|---|---|---|
+| `code` | 文本 | 是 | 必须在转债表中；每只债最多一条下修记录 |
+| `reset_date` | `YYYY-MM-DD` | 是 | 下修生效日；不要求恰好是正股序列中的某一行 |
+| `new_conv_price` | 有限正数 | 是 | 下修后的转股价，元/股 |
+
+- 下修表只影响 `clause_comparison`、`clause_summary` 与 `reset_scenarios`；`rows[].trigger` 仍按输入 `conv_price` 的旧口径计算，用于向后兼容。
+- 下修重算使用转债表同一 `price` 与 `stock_price`，分别代入旧、新 `conv_price`：
+  `shares = face / conv_price`，`conversion_value = shares × stock_price`，`conversion_premium = price / conversion_value − 1`；`reset_discount_pct = (old − new) / old × 100`；`conversion_premium_change = after − before`。
+- 下修记录只表达“如果转股价变为新值”的算术情景，不判断下修是否发生、何时公告或是否生效。
+
 ## 计算口径
 
 - `conversion_shares = face / conv_price`；`conversion_value = conversion_shares × stock_price`；`conversion_premium = price / conversion_value - 1`（负数表示折价）。
@@ -73,9 +105,12 @@
 | `source_file` | 转债 CSV 的文件名（不含路径） |
 | `source_sha256` | 转债 CSV 原始字节的 SHA-256 |
 | `generated_at_utc` | 实际生成时间，UTC ISO-8601 |
-| `parameters` | 本次参数：`discount_rate_default`、`discount_csv`（文件名或 `null`）、`trigger_ratio`、`trigger_window`、`trigger_days`、`stock_csv`（文件名或 `null`）、`stock_sha256`（原始字节哈希或 `null`） |
+| `parameters` | 本次参数：`discount_rate_default`、`discount_csv`、`trigger_ratio`、`trigger_window`、`trigger_days`、`stock_csv`、`stock_sha256`、`clauses_csv`、`clause_sha256`、`reset_csv`、`reset_sha256`（未提供为 `null`） |
 | `rows` | 每只债一行，按转债 CSV 行序 |
 | `summary` | 横截面汇总，见下 |
+| `clause_comparison` | 仅当提供 `--clauses-csv`：按债列出每个条款的评估结果；未提供为 `[]` |
+| `clause_summary` | 仅当提供 `--clauses-csv`：按条款汇总四类状态代码列表；未提供为 `[]` |
+| `reset_scenarios` | 仅当提供 `--reset-csv`：下修前后转股数、转股价值、溢价率与变化；未提供为 `[]` |
 | `scope` | 范围声明 |
 | `limitations` | 限制列表（输入未核验、票息时点固定、赎回价含息、单利率折现、无信用/流动性/税费、YTM 假设、强赎条款简化、双低非估值、非交易建议等） |
 
@@ -83,13 +118,17 @@
 
 `summary` 字段：`bond_count`、`conversion_premium_min`、`conversion_premium_max`、`conversion_premium_median`（`statistics.median`）、`pure_bond_value_min`、`double_low_best`（按 `double_low` 升序的前 5 条，不足 5 条全给，元素为 `{code,double_low}`）、`triggered`、`insufficient_history`、`no_stock_series`（三个 code 列表，按转债 CSV 行序；空集用空列表）。
 
+`clause_comparison` 每项为 `{code,name,clauses}`；`clauses` 每项含 `clause,trigger_ratio,trigger_window,trigger_days,start_rule,price_threshold_before,price_threshold_after,status,observed_days,count,observed_start,reset_applied`。`status` 取 `triggered / below / insufficient-history / no-stock-series`；`since-reset` 无下修记录时按 `window` 评估。`clause_summary` 每项含条款参数与 `triggered,below,insufficient-history,no-stock-series` 四个 code 列表。
+
+`reset_scenarios` 每项含 `code,name,reset_date,old_conv_price,new_conv_price,reset_discount_pct,price,stock_price,before,after,conversion_premium_change`；`before`/`after` 各含 `conversion_shares,conversion_value,conversion_premium`。
+
 ## 错误行为
 
 - 成功时向 stdout 打印一行英文摘要，退出码 `0`。
 - 任何输入、校验或读写错误都向 stderr 打印 `ERROR: <message>`，退出码 `2`，且不留下输出文件；输出写入过程中失败会删除已创建的部分文件。
 - `--out` 必填且目标文件必须不存在；已存在时直接报错，绝不覆盖。父目录不存在时自动创建。`--csv` 与 `--out` 指向同一路径时同样因“已存在”被拒绝，输入文件不会被改写。
 - `--trigger-window`、`--trigger-days` 必须为正整数且 `trigger_days <= trigger_window`；`--trigger-ratio`、`--discount-rate` 必须为有限正数。参数校验在读取 CSV 之前执行，CSV 解析与计算错误在创建输出文件之前抛出，因此任何一项不合格都不会写出文件。
-- 典型错误（全部走 `ERROR: ...` + 退出码 2）：缺列（`bond CSV requires columns: ...`）、`code` 为空/含非法字符/重复、`name` 为空、价格类字段非正或非有限、`coupons` 含空项或负值/非数值、`coupons` 期数多于剩余年限（票息时点 ≤ 0，无法折现）、正股日期格式错误或同一 code 重复日期、贴现率表重复评级、输出已存在。
+- 典型错误（全部走 `ERROR: ...` + 退出码 2）：缺列（`bond CSV requires columns: ...`）、`code` 为空/含非法字符/重复、`name` 为空、价格类字段非正或非有限、`coupons` 含空项或负值/非数值、`coupons` 期数多于剩余年限（票息时点 ≤ 0，无法折现）、正股日期格式错误或同一 code 重复日期、贴现率表重复评级、条款名重复/`start_rule` 非法/`trigger_days > trigger_window`、下修 code 不在转债表或重复、下修日期非法、输出已存在。
 - 脚本不修正、不插值、不猜条款；宁可报错退出，也不输出半成品。
 
 ## 合成示例
@@ -105,11 +144,15 @@
 
 `references/example-stock.csv` 是 `CB004` 的 35 行**合成**正股收盘序列：按工作日构造（未按交易所日历剔除节假日），前 5 天低于阈值，最后 30 天中恰好 16 天 `close >= 13.0`，其中 `2024-06-26` 的收盘价恰为 `13.00`（`1.3 × 10.0`）以验证边界含等号。它只用于演示触发计数，不是真实行情。
 
-`references/example-output.json` 由脚本对上述两份 CSV 实际运行生成，不是手写：
+`references/example-clauses.csv` 是三条**合成**条款：`window-30-15`（1.3/30/15，`window`）、`tight-20-10`（1.2/20/10，`window`）与 `reset-aware-30-15`（1.3/30/15，`since-reset`）。`references/example-resets.csv` 只含 `CB004,2024-07-01,8.0`：转股价由 10.0 下修到 8.0（降幅 20%）。
+
+`references/example-output.json` 由脚本对上述 CSV 实际运行生成，不是手写：
 
 ```bash
 python scripts/convertible_bond_premium.py --csv references/example-bonds.csv \
-  --stock-csv references/example-stock.csv --out references/example-output.json
+  --stock-csv references/example-stock.csv \
+  --clauses-csv references/example-clauses.csv --reset-csv references/example-resets.csv \
+  --out references/example-output.json
 ```
 
-生成后 `rows` 4 条、`summary.bond_count = 4`、`CB004` 的 `trigger.status = "triggered"` 且 `count = 16`；其余三只无正股序列，`trigger.status = "no-stock-series"`。`generated_at_utc` 每次运行都会变化；`source_sha256` 与 `parameters.stock_sha256` 分别对应两个 CSV 的原始字节。示例数值可用 `references/method.md` 的手算式逐项核对。
+生成后 `rows` 4 条、`summary.bond_count = 4`、`CB004` 的旧口径 `trigger.status = "triggered"` 且 `count = 16`；其余三只无正股序列，`trigger.status = "no-stock-series"`。`clause_comparison` 中 `CB004`：`window-30-15` 计到 30/30 天（triggered）、`tight-20-10` 计到 20/20 天（triggered）、`reset-aware-30-15` 只有 15 个下修后交易日（insufficient-history）。`reset_scenarios` 中 `CB004` 的溢价率由 `-0.133333` 变为 `-0.306667`（变化 `-0.173333`）。`generated_at_utc` 每次运行都会变化；`source_sha256`、`parameters.stock_sha256`、`parameters.clause_sha256`、`parameters.reset_sha256` 分别对应各 CSV 原始字节。示例数值可用 `references/method.md` 的手算式逐项核对。
