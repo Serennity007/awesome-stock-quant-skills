@@ -1,0 +1,4 @@
+clause,trigger_ratio,trigger_window,trigger_days,start_rule
+window-30-15,1.3,30,15,window
+tight-20-10,1.2,20,10,window
+reset-aware-30-15,1.3,30,15,since-reset
