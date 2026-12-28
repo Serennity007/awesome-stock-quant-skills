@@ -6,6 +6,7 @@
 |---|---|---|---|
 | 判断公司质量与估值 | buffett-value-investing | munger-quality-investing、li-lu-value-compounding | 财务序列、分项分数、估值假设、人工护城河判断 |
 | 生成每日财务快照并核对取数质量 | buffett-value-investing | 用日报质量闸门区分正常快照与全 partial 降级 | complete/partial 计数、占比阈值、AKShare 版本与 data_issues |
+| 逐条回应代码质量质疑 | quant-research-workflow | 对具体脚本做回归测试时配合对应 skill | 被点条目、文件/行号/实测数字、修复 PR 或明确反驳依据 |
 | 找成长与动量候选 | lynch-garp-investing | oneil-canslim、fisher-growth-15 | 增长期间、PEG 口径、相对强度与基准日期 |
 | 判断因子是否失效 | factor-ic-decay | 需要换因子定义或样本外检验时用 framework-backtest | Rank IC 均值/ICIR/Newey-West t、五分层年化与单调性、顶层换手、IC 半衰期、样本期与跳过原因 |
 | 查低估与防御 | graham-defensive-investing | klarman-margin-safety、neff-low-pe-total-return | 估值分位窗口、分红期间、盈利与负债底线 |
