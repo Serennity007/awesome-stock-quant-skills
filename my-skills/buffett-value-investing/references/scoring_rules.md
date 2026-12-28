@@ -18,6 +18,22 @@
 - **50–69 分**：有明显短板，需理解短板原因（如周期性行业低谷）。
 - **< 50 分**：不符合框架，放弃。
 
+### 版本与命名阈值（2026-12-28）
+
+`screen.py` 的所有阈值与分值集中在文件顶部命名常量，`SCORING_VERSION = "2026-12-28"` 会写入输出同名 `.meta.json` 的 `scoring_version` 字段，便于按日期对照规则版本。
+
+| 常量组 | 取值 | 对应规则 |
+|---|---|---|
+| `ROE_GOOD / ROE_EXCELLENT` | 12 / 15（严格大于） | 3 / 6 分每年 |
+| `GROSS_MEAN_GOOD / STRONG` | 30 / 40（严格大于） | 6 / 10 分 |
+| `GROSS_SPREAD_STABLE / ACCEPTABLE` | 5 / 10（严格小于） | 10 / 5 分 |
+| `DEBT_LOW / MEDIUM / HIGH` | 40 / 50 / 65（严格小于） | 15 / 8 / 3 分 |
+| `CASHFLOW_POINTS_PER_YEAR` | 4 | 每个正现金流年，最多 5 年 |
+| `PE_CHEAP / FAIR`、`PB_CHEAP / FAIR` | 0.3 / 0.5（严格小于） | PE 8 / 4 分；PB 7 / 3 分 |
+| `REVIEW_MOAT_MIN / REVIEW_WEAKNESS_MIN` | 70 / 50 | `review_moat / review_weakness / below_threshold` |
+
+`decision_for(total, issues)` 先判 `needs_data`，再按 70 / 50 分判定。这些是规则清单，不是统计归一化因子；修改任一分值或比较符都需要同步 `tests/test_buffett_data.py` 的边界测试并更新 `SCORING_VERSION`。
+
 ## 护城河清单（analyze.py，人工打分位）
 
 脚本逐项列出提示问题，由使用者（或 AI 结合资料）填 0–2 分：

@@ -34,6 +34,25 @@ except ImportError:
 
 YEARS = 5
 
+# Versioned, named scoring rubric (see references/scoring_rules.md). Keeping every
+# threshold here makes the arithmetic auditable; the rule set is a checklist, not
+# a statistically normalised factor.
+SCORING_VERSION = "2026-12-28"
+ROE_GOOD, ROE_EXCELLENT = 12.0, 15.0
+ROE_POINTS_GOOD, ROE_POINTS_EXCELLENT = 3, 6
+GROSS_MEAN_GOOD, GROSS_MEAN_STRONG = 30.0, 40.0
+GROSS_MEAN_POINTS_GOOD, GROSS_MEAN_POINTS_STRONG = 6, 10
+GROSS_SPREAD_STABLE, GROSS_SPREAD_ACCEPTABLE = 5.0, 10.0
+GROSS_SPREAD_POINTS_STABLE, GROSS_SPREAD_POINTS_ACCEPTABLE = 10, 5
+DEBT_LOW, DEBT_MEDIUM, DEBT_HIGH = 40.0, 50.0, 65.0
+DEBT_POINTS_LOW, DEBT_POINTS_MEDIUM, DEBT_POINTS_HIGH = 15, 8, 3
+CASHFLOW_POINTS_PER_YEAR = 4
+PE_CHEAP, PE_FAIR = 0.3, 0.5
+PE_POINTS_CHEAP, PE_POINTS_FAIR = 8, 4
+PB_CHEAP, PB_FAIR = 0.3, 0.5
+PB_POINTS_CHEAP, PB_POINTS_FAIR = 7, 3
+REVIEW_MOAT_MIN, REVIEW_WEAKNESS_MIN = 70, 50
+
 
 def _retry_call(func, max_retries: int = 3, sleep_base: float = 1.0):
     """带指数退避的简单重试，最后一次失败抛出原异常。"""
@@ -134,6 +153,66 @@ def valuation_percentile(code: str):
     return (snapshot["pe_pct"], snapshot["pb_pct"]) if snapshot else (None, None)
 
 
+def score_roe(roe) -> int:
+    """ROE continuity: 6 points per year above 15%, 3 above 12%, else 0."""
+    return sum(ROE_POINTS_EXCELLENT if v > ROE_EXCELLENT else (ROE_POINTS_GOOD if v > ROE_GOOD else 0)
+               for v in roe)
+
+
+def score_gross_margin(gross, consecutive_periods: bool) -> int:
+    """Gross-margin level (10/6) and five-year spread (10/5), as documented."""
+    score = 0
+    if len(gross):
+        mean_g = gross.mean()
+        score += (GROSS_MEAN_POINTS_STRONG if mean_g > GROSS_MEAN_STRONG
+                  else (GROSS_MEAN_POINTS_GOOD if mean_g > GROSS_MEAN_GOOD else 0))
+        spread = gross.max() - gross.min()
+        # One observation has a zero spread but proves no multi-year stability.
+        if len(gross) >= YEARS and consecutive_periods:
+            score += (GROSS_SPREAD_POINTS_STABLE if spread < GROSS_SPREAD_STABLE
+                      else (GROSS_SPREAD_POINTS_ACCEPTABLE if spread < GROSS_SPREAD_ACCEPTABLE else 0))
+    return score
+
+
+def score_debt_ratio(debt) -> int:
+    """Latest debt ratio: 15 (<40%), 8 (<50%), 3 (<65%), else 0."""
+    if len(debt) and pd.notna(debt.iloc[-1]):
+        latest = debt.iloc[-1]
+        if latest < DEBT_LOW:
+            return DEBT_POINTS_LOW
+        if latest < DEBT_MEDIUM:
+            return DEBT_POINTS_MEDIUM
+        if latest < DEBT_HIGH:
+            return DEBT_POINTS_HIGH
+    return 0
+
+
+def score_cashflow(cash) -> int:
+    """4 points per positive operating-cash-flow year, capped at YEARS."""
+    return min(int((cash > 0).sum()), YEARS) * CASHFLOW_POINTS_PER_YEAR
+
+
+def score_valuation(pe_pct, pb_pct) -> int:
+    """PE percentile (8/4) and PB percentile (7/3) rewards; missing stays 0."""
+    score = 0
+    if pe_pct is not None:
+        score += PE_POINTS_CHEAP if pe_pct < PE_CHEAP else (PE_POINTS_FAIR if pe_pct < PE_FAIR else 0)
+    if pb_pct is not None:
+        score += PB_POINTS_CHEAP if pb_pct < PB_CHEAP else (PB_POINTS_FAIR if pb_pct < PB_FAIR else 0)
+    return score
+
+
+def decision_for(total: int, issues: list) -> str:
+    """Decision thresholds: needs_data first, then 70 / 50 review lines."""
+    if issues:
+        return "needs_data"
+    if total >= REVIEW_MOAT_MIN:
+        return "review_moat"
+    if total >= REVIEW_WEAKNESS_MIN:
+        return "review_weakness"
+    return "below_threshold"
+
+
 def score_one(code: str) -> dict:
     ind = annual_fin_indicator(code)
     time.sleep(0.15)
@@ -154,36 +233,20 @@ def score_one(code: str) -> dict:
     if isinstance(gross.index, pd.DatetimeIndex):
         gross = gross.reindex(periods).dropna()
 
-    roe_score = sum(6 if v > 15 else (3 if v > 12 else 0) for v in roe)
-
-    gross_score = 0
-    if len(gross):
-        mean_g = gross.mean()
-        gross_score += 10 if mean_g > 40 else (6 if mean_g > 30 else 0)
-        spread = gross.max() - gross.min()
-        # One observation has a zero spread but proves no multi-year stability.
-        if len(gross) >= YEARS and consecutive_periods:
-            gross_score += 10 if spread < 5 else (5 if spread < 10 else 0)
-
-    debt_score = 0
-    if len(debt) and pd.notna(debt.iloc[-1]):
-        latest_d = debt.iloc[-1]
-        debt_score = 15 if latest_d < 40 else (8 if latest_d < 50 else (3 if latest_d < 65 else 0))
+    roe_score = score_roe(roe)
+    gross_score = score_gross_margin(gross, consecutive_periods)
+    debt_score = score_debt_ratio(debt)
 
     cash = cashflow_values(code)
     if isinstance(cash.index, pd.DatetimeIndex):
         cash = cash.reindex(periods).dropna()
     cf_years = int((cash > 0).sum())
-    cf_score = min(cf_years, YEARS) * 4
+    cf_score = score_cashflow(cash)
     time.sleep(0.15)
 
     valuation = valuation_data(code)
     pe_pct, pb_pct = (valuation["pe_pct"], valuation["pb_pct"]) if valuation else (None, None)
-    val_score = 0
-    if pe_pct is not None:
-        val_score += 8 if pe_pct < 0.3 else (4 if pe_pct < 0.5 else 0)
-    if pb_pct is not None:
-        val_score += 7 if pb_pct < 0.3 else (3 if pb_pct < 0.5 else 0)
+    val_score = score_valuation(pe_pct, pb_pct)
 
     total = roe_score + gross_score + debt_score + cf_score + val_score
     data_years = int(len(roe))
@@ -215,7 +278,7 @@ def score_one(code: str) -> dict:
         "data_years": data_years,
         "gross_years": len(gross), "cashflow_data_years": len(cash),
         "score_status": "partial" if issues else "complete",
-        "decision": "needs_data" if issues else ("review_moat" if total >= 70 else "review_weakness" if total >= 50 else "below_threshold"),
+        "decision": decision_for(total, issues),
         "data_issues": ";".join(issues),
         "financial_periods": ",".join(d.date().isoformat() for d in periods),
         "valuation_date": valuation["date"] if valuation else None,
@@ -278,6 +341,7 @@ def main():
     from datetime import datetime, timezone
     manifest = {"generated_at_utc": datetime.now(timezone.utc).isoformat(),
                 "akshare_version": getattr(ak, "__version__", "unknown"), "codes": codes,
+                "scoring_version": SCORING_VERSION,
                 "success": len(rows), "failed": [{"code": code, "error": error} for code, error in failed],
                 "partial": int((df["score_status"] == "partial").sum()),
                 "historical_point_in_time": False}

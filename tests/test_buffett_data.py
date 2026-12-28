@@ -154,5 +154,29 @@ class BuffettDataTests(unittest.TestCase):
         self.assertIn("EPS(估算): 10.00", text.getvalue())
 
 
+    def test_scoring_constants_are_named_and_total_100(self):
+        maximum = (screen.YEARS * screen.ROE_POINTS_EXCELLENT
+                   + screen.GROSS_MEAN_POINTS_STRONG + screen.GROSS_SPREAD_POINTS_STABLE
+                   + screen.DEBT_POINTS_LOW
+                   + screen.YEARS * screen.CASHFLOW_POINTS_PER_YEAR
+                   + screen.PE_POINTS_CHEAP + screen.PB_POINTS_CHEAP)
+        self.assertEqual(maximum, 100)
+        self.assertRegex(screen.SCORING_VERSION, r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_scoring_boundaries_are_explicit(self):
+        # Strict comparisons are the documented rule: 15% ROE is "good" (3), not "excellent" (6).
+        self.assertEqual(screen.score_roe(pd.Series([15.0, 15.01, 12.0, 12.01])), 3 + 6 + 0 + 3)
+        self.assertEqual(screen.score_debt_ratio(pd.Series([39.99])), 15)
+        self.assertEqual(screen.score_debt_ratio(pd.Series([40.0])), 8)
+        self.assertEqual(screen.score_debt_ratio(pd.Series([65.0])), 0)
+        self.assertEqual(screen.score_valuation(0.3, 0.5), 4)
+        self.assertEqual(screen.score_valuation(0.29, 0.29), 15)
+        self.assertEqual(screen.decision_for(70, []), "review_moat")
+        self.assertEqual(screen.decision_for(69, []), "review_weakness")
+        self.assertEqual(screen.decision_for(50, []), "review_weakness")
+        self.assertEqual(screen.decision_for(49, []), "below_threshold")
+        self.assertEqual(screen.decision_for(100, ["data_issue"]), "needs_data")
+
+
 if __name__ == "__main__":
     unittest.main()
