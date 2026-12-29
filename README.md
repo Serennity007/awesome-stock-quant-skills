@@ -14,9 +14,13 @@ Investment research implemented as Agent Skills and Python scripts: financial sc
 
 **38 original Skills · 23 investment-method reference frameworks · 40 Python scripts · 204 passing local tests.**
 
-**52 Stars / 10 Forks** on GitHub as of 2026-12-19. Original implementations, third-party source snapshots and external links are maintained separately; 16 source directories contain 225 vendored `SKILL.md` files.
+Original implementations, third-party source snapshots and external links are maintained separately; 16 source directories contain 225 vendored `SKILL.md` files.
 
 <!-- inventory: originals=38 mirrors=16 vendored=225 -->
+
+**Can you reproduce 0.98901?** In the synthetic backtest, a 10% rise followed by a 10% fall leaves 0.99. Apply the example's 0.1% cost once and you get `0.999 × 1.10 × 0.90 = 0.98901`. [Check the fixture](examples/backtest/SCENARIO.md) or [run it locally](docs/quickstart.md).
+
+[Follow Serennity007](https://github.com/Serennity007) for reproducible AI tools and test cases. To inspect the cost of running a coding agent, [try Agent Trace](https://serennity007.github.io/Serennity007-portfolio/agent-trace.html) with six synthetic sessions.
 
 **[One-command offline demo](docs/quickstart.md) · [Validation scope](docs/validation.md) · [Live-data record](examples/verification/2026-10-24/buffett-check.json)**
 

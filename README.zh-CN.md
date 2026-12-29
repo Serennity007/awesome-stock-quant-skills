@@ -14,9 +14,13 @@
 
 **38 个原创 Skill · 23 套投资方法参考框架 · 40 个 Python 脚本 · 204 项本地测试通过。**
 
-GitHub 已获 **52 Stars / 10 Forks**（截至 2026-12-19）。原创实现、第三方来源快照与外部资源索引分别维护；16 个第三方来源目录收录 225 份 `SKILL.md`。
+原创实现、第三方来源快照与外部资源索引分别维护；16 个第三方来源目录收录 225 份 `SKILL.md`。
 
 <!-- inventory: originals=38 mirrors=16 vendored=225 -->
+
+**先涨 10% 再跌 10%，为什么最后是 0.98901？** 合成样例中，初始净值 1 先变为 1.1，再变为 0.99。样例另计一次 0.1% 的成本，最终得到 `0.999 × 1.10 × 0.90 = 0.98901`。[核对样例输入](examples/backtest/SCENARIO.md) · [在本地复算](docs/quickstart.md)
+
+[关注 Serennity007](https://github.com/Serennity007)，查看可复现的 AI 工具和测试案例。想知道运行编程智能体本身要花多少钱，可以用六个合成会话[体验 Agent Trace](https://serennity007.github.io/Serennity007-portfolio/agent-trace.html)。
 
 **[一条命令离线演示](docs/quickstart.md) · [验证范围](docs/validation.md) · [真实取数记录](examples/verification/2026-10-24/buffett-check.json)**
 

@@ -12,9 +12,13 @@
 
 **オリジナル Skill 38 件 · 投資手法の参考フレームワーク 23 件 · Python スクリプト 40 本 · ローカルテスト 204 件合格。**
 
-GitHub は **52 Stars / 10 Forks**（2026-12-19 時点）。オリジナル実装と第三者ソースを区分し、16 のソースディレクトリに 225 の `SKILL.md` を収録しています。
+オリジナル実装と第三者ソースを区分し、16 のソースディレクトリに 225 の `SKILL.md` を収録しています。
 
 <!-- inventory: originals=38 mirrors=16 vendored=225 -->
+
+**なぜ 0.98901 になる？** 合成データの例で、初期値 1 が 10% 上昇してから 10% 下落すると 0.99 になります。コスト 0.1% を一度だけ反映すると `0.999 × 1.10 × 0.90 = 0.98901` です。[入力を確認](examples/backtest/SCENARIO.md) · [ローカルで再現](docs/quickstart.md)
+
+[Serennity007 をフォロー](https://github.com/Serennity007)して、再現可能な AI ツールとテスト例をチェックできます。コーディングエージェントの利用コストは [Agent Trace のデモ](https://serennity007.github.io/Serennity007-portfolio/agent-trace.html)で確認できます。
 
 **[オフラインデモ](docs/quickstart.md) · [検証範囲](docs/validation.md) · [実データ記録](examples/verification/2026-10-24/buffett-check.json)**
 
