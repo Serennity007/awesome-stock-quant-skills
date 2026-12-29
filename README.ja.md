@@ -16,6 +16,8 @@
 
 <!-- inventory: originals=38 mirrors=16 vendored=225 -->
 
+**[元の点数が同じでも首位は変わる？ブラウザで試す →](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=en#3)** 合成データに 2 行を加え、同点から順位が逆転する過程を確認できます。各段階のリンクを共有できます。画面は英語と中国語に対応しています。
+
 **なぜ 0.98901 になる？** 合成データの例で、初期値 1 が 10% 上昇してから 10% 下落すると 0.99 になります。コスト 0.1% を一度だけ反映すると `0.999 × 1.10 × 0.90 = 0.98901` です。[入力を確認](examples/backtest/SCENARIO.md) · [ローカルで再現](docs/quickstart.md)
 
 [Serennity007 をフォロー](https://github.com/Serennity007)して、再現可能な AI ツールとテスト例をチェックできます。コーディングエージェントの利用コストは [Agent Trace のデモ](https://serennity007.github.io/Serennity007-portfolio/agent-trace.html)で確認できます。

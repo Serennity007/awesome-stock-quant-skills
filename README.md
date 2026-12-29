@@ -18,6 +18,8 @@ Original implementations, third-party source snapshots and external links are ma
 
 <!-- inventory: originals=38 mirrors=16 vendored=225 -->
 
+**[Same raw scores, different winner? Try it in your browser →](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=en#3)** Add two rows to a synthetic dataset. See where the leaders tie and why their ranks reverse. Each step has a shareable link and the Python source.
+
 **Can you reproduce 0.98901?** In the synthetic backtest, a 10% rise followed by a 10% fall leaves 0.99. Apply the example's 0.1% cost once and you get `0.999 × 1.10 × 0.90 = 0.98901`. [Check the fixture](examples/backtest/SCENARIO.md) or [run it locally](docs/quickstart.md).
 
 [Follow Serennity007](https://github.com/Serennity007) for reproducible AI tools and test cases. To inspect the cost of running a coding agent, [try Agent Trace](https://serennity007.github.io/Serennity007-portfolio/agent-trace.html) with six synthetic sessions.

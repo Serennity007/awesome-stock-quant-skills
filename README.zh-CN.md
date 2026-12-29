@@ -18,6 +18,8 @@
 
 <!-- inventory: originals=38 mirrors=16 vendored=225 -->
 
+**[原始分没变，为什么第一名换了？在线试算 →](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=zh#3)** 往合成样例里加两行，看看哪一步出现并列、哪一步名次反转。每一步都能复制链接、核对公式和 Python 源码。
+
 **先涨 10% 再跌 10%，为什么最后是 0.98901？** 合成样例中，初始净值 1 先变为 1.1，再变为 0.99。样例另计一次 0.1% 的成本，最终得到 `0.999 × 1.10 × 0.90 = 0.98901`。[核对样例输入](examples/backtest/SCENARIO.md) · [在本地复算](docs/quickstart.md)
 
 [关注 Serennity007](https://github.com/Serennity007)，查看可复现的 AI 工具和测试案例。想知道运行编程智能体本身要花多少钱，可以用六个合成会话[体验 Agent Trace](https://serennity007.github.io/Serennity007-portfolio/agent-trace.html)。
