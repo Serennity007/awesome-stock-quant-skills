@@ -1,8 +1,10 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-![Stock Quant Skills](.github/quant-research.svg)
+[![初期設定では 000003 が首位になり、75 点で 000001 と並んだ後、逆転されます。クリックして試す。](.github/quant-research.svg)](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=en#3)
 
 # AI 銘柄スクリーニング・クオンツ研究ツールチェーン
+
+**[5 行目だけを変えて、3 件を同率首位にできますか？](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=en#5)** 品質とモメンタムを調整し、結果をリンクで共有できます。2 つの CSV をダウンロードして Python で再計算することもできます。画面は英語と中国語に対応しています。
 
 `awesome-stock-quant-skills`
 
@@ -15,8 +17,6 @@
 オリジナル実装と第三者ソースを区分し、16 のソースディレクトリに 225 の `SKILL.md` を収録しています。
 
 <!-- inventory: originals=38 mirrors=16 vendored=225 -->
-
-**[元の点数が同じでも首位は変わる？ブラウザで試す →](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=en#3)** 合成データに 2 行を加え、同点から順位が逆転する過程を確認できます。各段階のリンクを共有できます。画面は英語と中国語に対応しています。
 
 **なぜ 0.98901 になる？** 合成データの例で、初期値 1 が 10% 上昇してから 10% 下落すると 0.99 になります。コスト 0.1% を一度だけ反映すると `0.999 × 1.10 × 0.90 = 0.98901` です。[入力を確認](examples/backtest/SCENARIO.md) · [ローカルで再現](docs/quickstart.md)
 

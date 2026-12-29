@@ -1,8 +1,10 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-![Stock Quant Skills](.github/quant-research.svg)
+[![默认样本中，000003 从领先到与 000001 同得 75 分，再被反超。点击在线试算。](.github/quant-research.svg)](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=zh#3)
 
 # AI 选股与量化投研工具链
+
+**[只改第五行，能让三个样本并列第一吗？](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=zh#5)** 拖动质量和动量两个滑块。复制链接分享你的结果，或下载当前的两份 CSV，用 Python 复算。
 
 `awesome-stock-quant-skills`
 
@@ -17,8 +19,6 @@
 原创实现、第三方来源快照与外部资源索引分别维护；16 个第三方来源目录收录 225 份 `SKILL.md`。
 
 <!-- inventory: originals=38 mirrors=16 vendored=225 -->
-
-**[原始分没变，为什么第一名换了？在线试算 →](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=zh#3)** 往合成样例里加两行，看看哪一步出现并列、哪一步名次反转。每一步都能复制链接、核对公式和 Python 源码。
 
 **先涨 10% 再跌 10%，为什么最后是 0.98901？** 合成样例中，初始净值 1 先变为 1.1，再变为 0.99。样例另计一次 0.1% 的成本，最终得到 `0.999 × 1.10 × 0.90 = 0.98901`。[核对样例输入](examples/backtest/SCENARIO.md) · [在本地复算](docs/quickstart.md)
 

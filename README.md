@@ -1,8 +1,10 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-![Stock Quant Skills](.github/quant-research.svg)
+[![In the default example, row 000003 leads, ties with 000001 at 75.0, then falls behind. Try it in Rank Lab.](.github/quant-research.svg)](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=en#3)
 
 # AI Stock Screening & Quant Research Toolchain
+
+**[Change only the fifth row. Can you make three tie for first?](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=en#5)** Adjust quality and momentum, share your result or download both CSVs and check the scores in Python.
 
 `awesome-stock-quant-skills`
 
@@ -17,8 +19,6 @@ Investment research implemented as Agent Skills and Python scripts: financial sc
 Original implementations, third-party source snapshots and external links are maintained separately; 16 source directories contain 225 vendored `SKILL.md` files.
 
 <!-- inventory: originals=38 mirrors=16 vendored=225 -->
-
-**[Same raw scores, different winner? Try it in your browser →](https://serennity007.github.io/Serennity007-portfolio/rank-lab.html?lang=en#3)** Add two rows to a synthetic dataset. See where the leaders tie and why their ranks reverse. Each step has a shareable link and the Python source.
 
 **Can you reproduce 0.98901?** In the synthetic backtest, a 10% rise followed by a 10% fall leaves 0.99. Apply the example's 0.1% cost once and you get `0.999 × 1.10 × 0.90 = 0.98901`. [Check the fixture](examples/backtest/SCENARIO.md) or [run it locally](docs/quickstart.md).
 
